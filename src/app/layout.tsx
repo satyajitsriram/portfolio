@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import { DM_Sans, Newsreader } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
+import { SkimProvider } from "@/components/skim-mode";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
-const newsreader = Newsreader({
+const fraunces = Fraunces({
   variable: "--font-serif",
   subsets: ["latin"],
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
@@ -30,13 +31,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${dmSans.variable} h-full`}
+      className={`${fraunces.variable} ${inter.variable} h-full`}
       suppressHydrationWarning
     >
       <body className="min-h-full font-sans antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
+          <SkimProvider>
+            <SiteHeader />
+            <main className="flex-1">{children}</main>
+          </SkimProvider>
         </ThemeProvider>
       </body>
     </html>

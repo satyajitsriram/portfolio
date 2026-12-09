@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 
 function formatNyc(now: Date) {
   return new Intl.DateTimeFormat("en-US", {
@@ -13,9 +13,9 @@ function formatNyc(now: Date) {
 }
 
 export function NycClock() {
-  const [time, setTime] = useState<string>("");
+  const [time, setTime] = useState<string | null>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const tick = () => setTime(formatNyc(new Date()));
     tick();
     const id = window.setInterval(tick, 1000);
@@ -23,8 +23,8 @@ export function NycClock() {
   }, []);
 
   return (
-    <span className="font-mono text-xs tabular-nums text-muted" suppressHydrationWarning>
-      NYC {time || "..."}
+    <span className="meta-pill font-mono tabular-nums" aria-live="polite">
+      NYC {time ? <time>{time}</time> : <span className="inline-block min-w-[4.5rem]" />}
     </span>
   );
 }

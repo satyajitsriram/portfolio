@@ -4,18 +4,19 @@ import Link from "next/link";
 import { useTheme } from "next-themes";
 import { CommandMenuTrigger } from "@/components/command-menu";
 import { NycClock } from "@/components/nyc-clock";
+import { SkimToggle } from "@/components/skim-mode";
 import { SITE } from "@/lib/site";
 
 export function SiteHeader() {
   const { resolvedTheme, setTheme } = useTheme();
 
   return (
-    <header className="site-header sticky top-0 z-40 w-full">
-      <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-5 py-3">
-        <Link href="/" className="font-serif text-sm tracking-tight text-foreground">
+    <header className="site-header">
+      <div className="site-header__inner">
+        <Link href="/" className="site-header__brand">
           {SITE.name}
         </Link>
-        <nav className="hidden items-center gap-5 text-sm sm:flex" aria-label="Primary">
+        <nav className="site-header__nav" aria-label="Primary">
           <Link href="/notes" className="link-quiet">
             Notes
           </Link>
@@ -23,14 +24,13 @@ export function SiteHeader() {
             Changelog
           </Link>
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="site-header__tools">
           <NycClock />
+          <SkimToggle />
           <button
             type="button"
             className="btn-ghost hidden sm:inline-flex"
-            onClick={() =>
-              setTheme(resolvedTheme === "dark" ? "light" : "dark")
-            }
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
             aria-label="Toggle color theme"
           >
             Theme
