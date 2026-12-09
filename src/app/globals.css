@@ -69,10 +69,11 @@ body {
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.8;
-  font-feature-settings:
-    "calt", "case", "cv01", "cv02", "cv03", "cv04", "cv05", "cv06", "cv08", "cv09", "cv10",
-    "cv11", "ss01", "ss03";
+  font-feature-settings: "calt", "dlig", "liga", "kern", "tnum", "cv02", "cv03", "cv04", "cv10", "cv11";
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.3s ease;
 }
 
@@ -1751,16 +1752,18 @@ body {
 }
 
 .m-widget {
-  margin: 32px 0 48px;
-  padding: 0 0 2px;
-  border-radius: 14px;
-  background: #f3f4f6;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  margin: 40px 0;
+  padding: 4px;
+  border-radius: 18px;
+  background: #eaeeea;
+  border: 1px solid transparent;
 }
 
 .dark .m-widget {
-  background: #232326;
+  background: #0e0e0e;
+  border-color: #131313;
 }
 
 .m-prose .m-widget-card {
@@ -1770,7 +1773,7 @@ body {
   padding: 8px;
   border-radius: 14px;
   background: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
   text-decoration: none;
   color: inherit;
   font-weight: 400;
@@ -1791,7 +1794,7 @@ body {
   height: 64px;
   flex-shrink: 0;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 8px;
   background: #0f1114;
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -1803,21 +1806,27 @@ body {
 .m-widget-text {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   min-width: 0;
+  flex: 1;
 }
 
 .m-widget-title {
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
+  letter-spacing: -0.025em;
   color: var(--m-link);
 }
 
 .m-widget-sub,
 .m-widget-detail {
   font-size: 12px;
-  line-height: 18px;
+  line-height: 16px;
   opacity: 0.7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .m-widget-detail {
@@ -1828,23 +1837,28 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 10px 4px;
+  padding: 6px 6px 2px;
   font-size: 12px;
   line-height: 18px;
   color: #6b7280;
 }
 
 .m-widget-dot {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 99px;
   background: #22c55e;
+}
+
+.dark .m-widget-dot {
+  background: #4ade80;
 }
 
 .m-widget-nav {
   display: flex;
   gap: 6px;
   margin-left: auto;
+  padding-right: 4px;
 }
 
 .m-widget-nav button {
@@ -1862,6 +1876,100 @@ body {
 .m-widget-nav button[aria-pressed="true"] {
   opacity: 1;
   transform: scale(1.25);
+}
+
+.m-photo-row {
+  display: flex;
+  padding-bottom: 16px;
+}
+
+.m-photo-row .m-photo {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .m-prose {
+    margin-top: -16px;
+  }
+}
+
+.m-venn {
+  position: relative;
+  height: 13.5rem;
+  margin: 0 auto;
+}
+
+.m-venn-circle {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  left: 50%;
+  border-radius: 999px;
+  border: 1px solid rgba(107, 114, 128, 0.4);
+  background: rgba(209, 213, 219, 0.4);
+  transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+
+.dark .m-venn-circle {
+  background: rgba(85, 85, 85, 0.3);
+}
+
+.m-venn-circle--top {
+  top: 0.75rem;
+  transform: translateX(-50%);
+}
+
+.m-venn-circle--left {
+  top: 4.25rem;
+  transform: translateX(-82%);
+}
+
+.m-venn-circle--right {
+  top: 4.25rem;
+  transform: translateX(-18%);
+}
+
+.m-venn:hover .m-venn-circle--top {
+  background: rgba(74, 222, 128, 0.3);
+}
+
+.m-venn:hover .m-venn-circle--left {
+  background: rgba(251, 146, 60, 0.3);
+}
+
+.m-venn:hover .m-venn-circle--right {
+  background: rgba(96, 165, 250, 0.22);
+}
+
+.m-venn-label {
+  position: absolute;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #111;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+.dark .m-venn-label {
+  color: rgb(210, 210, 210);
+}
+
+.m-venn-label--top {
+  top: -0.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.m-venn-label--left {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(calc(-100% - 2.4rem));
+}
+
+.m-venn-label--right {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(2.4rem);
 }
 
 .m-reach {
@@ -1992,6 +2100,14 @@ body {
     gap: 8px;
     padding-bottom: 48px;
     text-align: center;
+  }
+
+  .m-footer-deployed {
+    display: none;
+  }
+
+  .m-footer-links {
+    white-space: nowrap;
   }
 }
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Inter, Newsreader } from "next/font/google";
+import { Geist_Mono, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site-header";
 import { SkimProvider } from "@/components/skim-mode";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -18,10 +19,11 @@ const mono = Geist_Mono({
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-sans",
-  subsets: ["latin"],
+const inter = localFont({
+  src: "./fonts/InterVariable.woff2",
+  weight: "400 600",
   display: "swap",
+  variable: "--font-sans",
 });
 
 export const metadata: Metadata = {
