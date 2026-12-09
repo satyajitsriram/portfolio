@@ -1,10 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { FadeIn } from "@/components/fade-in";
 import { SiteFooter } from "@/components/site-footer";
-import { getAllNotes } from "@/lib/markdown";
+import { formatNoteDate, getAllNotes } from "@/lib/markdown";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Notes",
+  description: "Short notes on what Satyajit Sriram builds, written from his own work.",
+  alternates: { canonical: "/notes" },
 };
 
 export default function NotesIndexPage() {
@@ -12,32 +14,30 @@ export default function NotesIndexPage() {
 
   return (
     <>
-      <CardWrap>
-        <h1 className="font-serif text-3xl tracking-tight">Notes</h1>
-        <p className="mt-3 text-muted">Short writeups stored as Markdown in this repository.</p>
+      <div className="m-prose">
+        <header className="appear">
+          <h1 className="m-page-title">Notes</h1>
+          <p className="m-role">Short writeups on things I have built</p>
+        </header>
         {notes.length === 0 ? (
-          <p className="mt-10 text-sm text-muted">No notes yet.</p>
+          <p className="appear">No notes yet.</p>
         ) : (
-          <ul className="mt-10 divide-y divide-border">
-            {notes.map((note, i) => (
-              <FadeIn key={note.slug} delayMs={i * 60} className="py-5">
-                <Link href={`/notes/${note.slug}`} className="group block">
-                  <p className="text-xs text-muted">{note.date}</p>
-                  <h2 className="mt-1 font-serif text-xl group-hover:underline">{note.title}</h2>
-                  {note.summary ? <p className="mt-2 text-sm text-muted">{note.summary}</p> : null}
+          <ul className="m-index appear" style={{ animationDelay: "0.1s" }}>
+            {notes.map((note) => (
+              <li key={note.slug}>
+                <time className="m-index-date" dateTime={note.date}>
+                  {formatNoteDate(note.date)}
+                </time>
+                <Link href={`/notes/${note.slug}`} className="m-index-link">
+                  {note.title}
                 </Link>
-              </FadeIn>
+                {note.summary ? <p className="m-index-desc">{note.summary}</p> : null}
+              </li>
             ))}
           </ul>
         )}
-      </CardWrap>
+      </div>
       <SiteFooter />
     </>
-  );
-}
-
-function CardWrap({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="mx-auto max-w-3xl px-5 py-10">{children}</div>
   );
 }

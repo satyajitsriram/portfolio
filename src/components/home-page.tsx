@@ -79,13 +79,9 @@ function Column({
 }
 
 export function HomePage() {
-  const note = getAllNotes()[0];
-  const writing: ColumnItem[] = [
-    ...(note
-      ? [{ title: note.title, href: `/notes/${note.slug}`, desc: "What I work on day to day" }]
-      : []),
-    { title: "Changelog", href: "/changelog", desc: "Everything that changed on this site" },
-  ];
+  const writing: ColumnItem[] = getAllNotes()
+    .slice(0, 2)
+    .map((n) => ({ title: n.title, href: `/notes/${n.slug}`, desc: n.blurb ?? n.summary ?? "" }));
 
   return (
     <div className="m-prose">

@@ -11,7 +11,19 @@ export type NoteMeta = {
   title: string;
   date: string;
   summary?: string;
+  blurb?: string;
+  minutes: number;
 };
+
+export function formatNoteDate(iso: string) {
+  const d = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+}
+
+function readingMinutes(content: string) {
+  return Math.max(1, Math.round(content.split(/\s+/).filter(Boolean).length / 220));
+}
 
 export function getNotesDirectory() {
   return path.join(contentRoot, "notes");
@@ -35,15 +47,17 @@ export function getAllNotes(): NoteMeta[] {
   return getNoteSlugs()
     .map((slug) => {
       const raw = fs.readFileSync(path.join(getNotesDirectory(), `${slug}.md`), "utf8");
-      const { data } = matter(raw);
+      const { data, content } = matter(raw);
       return {
         slug,
         title: String(data.title ?? slug),
         date: toIsoDate(data.date),
         summary: data.summary ? String(data.summary) : undefined,
+        blurb: data.blurb ? String(data.blurb) : undefined,
+        minutes: readingMinutes(content),
       };
     })
-    .sort((a, b) => (a.date < b.date ? 1 : -1));
+    .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 }
 
 export async function getNoteBySlug(slug: string) {
@@ -55,6 +69,7 @@ export async function getNoteBySlug(slug: string) {
     title: String(data.title ?? slug),
     date: toIsoDate(data.date),
     summary: data.summary ? String(data.summary) : undefined,
+    minutes: readingMinutes(content),
     html: processed.toString(),
   };
 }

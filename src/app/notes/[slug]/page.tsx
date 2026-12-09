@@ -1,59 +1,69 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Prose } from "@/components/prose";
 import { SiteFooter } from "@/components/site-footer";
-import { getAllNotes, getNoteBySlug, getNoteSlugs } from "@/lib/markdown";
+import { formatNoteDate, getAllNotes, getNoteBySlug, getNoteSlugs } from "@/lib/markdown";
+import { SITE } from "@/lib/site";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export async function generateStaticParams() {
+export function generateStaticParams() {
   return getNoteSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: PageProps) {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  try {
-    const note = await getNoteBySlug(slug);
-    return { title: note.title, description: note.summary };
-  } catch {
-    return { title: "Note" };
-  }
+  if (!getNoteSlugs().includes(slug)) return { title: "Note" };
+  const note = await getNoteBySlug(slug);
+  return {
+    title: note.title,
+    description: note.summary,
+    alternates: { canonical: `/notes/${slug}` },
+    openGraph: {
+      type: "article",
+      title: note.title,
+      description: note.summary,
+      publishedTime: note.date,
+      authors: [SITE.name],
+    },
+  };
 }
 
 export default async function NotePage({ params }: PageProps) {
   const { slug } = await params;
-  const slugs = getNoteSlugs();
-  if (!slugs.includes(slug)) notFound();
+  if (!getNoteSlugs().includes(slug)) notFound();
 
   const note = await getNoteBySlug(slug);
-  const all = getAllNotes();
-  const others = all.filter((n) => n.slug !== slug);
+  const others = getAllNotes().filter((n) => n.slug !== slug);
 
   return (
     <>
-      <article className="mx-auto max-w-3xl px-5 py-10">
-        <p className="text-xs text-muted">{note.date}</p>
-        <h1 className="mt-2 font-serif text-4xl tracking-tight">{note.title}</h1>
-        <div className="mt-8">
-          <Prose html={note.html} />
-        </div>
-        <p className="mt-12 border-t border-border pt-8">
-          <Link href="/notes" className="link-quiet">
-            All notes
+      <article className="m-prose">
+        <div className="appear">
+          <Link href="/notes" className="m-back">
+            &#8592; Notes
           </Link>
-        </p>
+        </div>
+        <header className="appear" style={{ animationDelay: "0.08s" }}>
+          <h1 className="m-article-title">{note.title}</h1>
+          <p className="m-meta">
+            <time dateTime={note.date}>{formatNoteDate(note.date)}</time> · {note.minutes} min read
+          </p>
+        </header>
+        <div
+          className="m-article appear"
+          style={{ animationDelay: "0.16s" }}
+          dangerouslySetInnerHTML={{ __html: note.html }}
+        />
         {others.length > 0 ? (
-          <aside className="mt-8 text-sm text-muted">
-            More:{" "}
-            {others.map((n, i) => (
-              <span key={n.slug}>
-                {i > 0 ? ", " : null}
-                <Link href={`/notes/${n.slug}`} className="link-underline">
-                  {n.title}
-                </Link>
-              </span>
+          <aside className="m-article-more appear" style={{ animationDelay: "0.24s" }}>
+            <p className="m-col-title">Keep reading</p>
+            {others.map((n) => (
+              <p key={n.slug}>
+                <Link href={`/notes/${n.slug}`}>{n.title}</Link>
+              </p>
             ))}
           </aside>
         ) : null}
