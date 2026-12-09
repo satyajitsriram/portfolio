@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
+import { getSiteUrl } from "@/lib/site-url";
 import { formatNoteDate, getAllNotes, getNoteBySlug, getNoteSlugs } from "@/lib/markdown";
 import { PAGE_COPY, PROFILE } from "@/content/site";
 
@@ -40,6 +42,18 @@ export default async function NotePage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: note.title,
+          description: note.summary,
+          datePublished: note.date,
+          url: `${getSiteUrl()}/notes/${slug}`,
+          image: `${getSiteUrl()}/notes/${slug}/opengraph-image`,
+          author: { "@type": "Person", name: PROFILE.name, url: getSiteUrl() },
+        }}
+      />
       <article className="m-prose">
         <div className="appear">
           <Link href="/notes" className="m-back">
