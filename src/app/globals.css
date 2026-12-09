@@ -1,0 +1,339 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f6f3ec;
+  --foreground: #1b1915;
+  --muted: #5f5a52;
+  --border: #ddd5c8;
+  --accent: #2e4d41;
+  --surface: #fffdf8;
+}
+
+.dark {
+  --background: #10100e;
+  --foreground: #ece5d8;
+  --muted: #a69f92;
+  --border: #2a2722;
+  --accent: #8fb5a4;
+  --surface: #161412;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.border-border {
+  border-color: var(--border);
+}
+
+.section-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.column-title {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--foreground);
+}
+
+.personality-pill {
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  padding: 0.28rem 0.5rem;
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.site-header {
+  background: color-mix(in oklab, var(--background) 76%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+}
+
+.link-quiet {
+  color: var(--muted);
+  text-decoration: none;
+}
+.link-quiet:hover {
+  color: var(--foreground);
+}
+
+.link-underline {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in oklab, var(--muted) 55%, transparent);
+}
+.link-underline:hover {
+  text-decoration-color: var(--foreground);
+}
+
+.btn-ghost,
+.cmd-trigger {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.75rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+.btn-ghost:hover,
+.cmd-trigger:hover {
+  color: var(--foreground);
+  border-color: color-mix(in oklab, var(--foreground) 18%, var(--border));
+}
+
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  padding: 0.1rem 0.35rem;
+  color: var(--muted);
+}
+
+.company-mark__glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 0.35rem;
+}
+
+.company-mark__name {
+  font-size: 0.95em;
+}
+
+.story .company-mark {
+  margin: 0 0.1rem;
+}
+
+.project-row {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+}
+
+.project-icon {
+  display: inline-flex;
+  width: 1.6rem;
+  height: 1.6rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.carousel__frame {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.carousel__image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.carousel__placeholder {
+  min-height: 12rem;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  border: 2px dashed color-mix(in oklab, var(--muted) 40%, var(--border));
+  margin: 1rem;
+  border-radius: 0.5rem;
+}
+
+.carousel__caption {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.carousel__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+.carousel__dot.is-active {
+  background: var(--foreground);
+  border-color: var(--foreground);
+}
+
+.stub__tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-right: 0.35rem;
+  color: color-mix(in oklab, var(--muted) 85%, var(--foreground));
+}
+
+.toast-pop {
+  font-size: 0.72rem;
+  background: var(--foreground);
+  color: var(--background);
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.35rem;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fade-in-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.cmd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: color-mix(in oklab, #000 28%, transparent);
+  display: grid;
+  place-items: start center;
+  padding: 12vh 1rem 1rem;
+}
+
+.cmd-panel {
+  width: min(32rem, 100%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: 0 16px 50px color-mix(in oklab, #000 18%, transparent);
+  overflow: hidden;
+}
+
+.cmd-input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  padding: 0.9rem 1rem;
+  font-size: 0.95rem;
+  color: var(--foreground);
+  outline: none;
+}
+
+.cmd-list {
+  max-height: 18rem;
+  overflow: auto;
+  padding: 0.35rem;
+}
+
+.cmd-group [cmdk-group-heading] {
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.45rem 0.55rem 0.2rem;
+}
+
+.cmd-item {
+  border-radius: 0.45rem;
+  padding: 0.55rem 0.65rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: var(--foreground);
+}
+
+.cmd-item[data-selected="true"] {
+  background: color-mix(in oklab, var(--foreground) 8%, var(--surface));
+}
+
+.cmd-empty {
+  padding: 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.prose-content {
+  line-height: 1.7;
+  color: var(--foreground);
+}
+
+.prose-content h2 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.prose-content p {
+  margin: 0.85rem 0;
+  color: color-mix(in oklab, var(--foreground) 92%, var(--muted));
+}
+
+.prose-content ul {
+  margin: 0.85rem 0;
+  padding-left: 1.1rem;
+}
+
+.prose-content li {
+  margin: 0.35rem 0;
+}
