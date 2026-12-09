@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { PrintButton } from "@/components/print-button";
-import { RESUME } from "@/lib/resume";
+import { RESUME } from "@/content/resume";
+import { PAGE_COPY } from "@/content/site";
 
 export const metadata = {
   title: "Resume",
-  description: "Resume of Satyajit Sriram, Software Engineer in New York, NY. Printable, with a one-page PDF download.",
+  description: PAGE_COPY.resume.description,
   alternates: { canonical: "/resume" },
 };
 
@@ -26,13 +27,13 @@ export default function ResumePage() {
     <div className="resume-shell">
       <div className="resume-toolbar no-print">
         <Link href="/" className="link-arrow">
-          <span aria-hidden>←</span> Home
+          <span aria-hidden>←</span> {PAGE_COPY.resume.back}
         </Link>
         <span className="resume-actions">
-          <a href="/resume.pdf" download="Satyajit-Sriram-Resume.pdf" className="btn-primary">
-            Download PDF
+          <a href={PAGE_COPY.resume.pdf} download={PAGE_COPY.resume.pdfName} className="btn-primary">
+            {PAGE_COPY.resume.download}
           </a>
-          <PrintButton />
+          <PrintButton label={PAGE_COPY.resume.print} />
         </span>
       </div>
 

@@ -1,9 +1,10 @@
 "use client";
 
+import { PROFILE } from "@/content/site";
 import { useSyncExternalStore } from "react";
 
 const formatter = new Intl.DateTimeFormat("en-US", {
-  timeZone: "America/New_York",
+  timeZone: PROFILE.timeZone,
   hour: "numeric",
   minute: "2-digit",
   second: "2-digit",
@@ -23,22 +24,11 @@ function getServerSnapshot() {
   return "";
 }
 
-export function LocalTime() {
+export function LocalTime({ label }: { label: string }) {
   const time = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   return (
-    <p className="m-time" title="America/New_York">
-      <time className="inline-block min-w-[5.6em]">{time}</time> local time in NYC
+    <p className="m-time" title={PROFILE.timeZone}>
+      <time className="inline-block min-w-[5.6em]">{time}</time> {label}
     </p>
-  );
-}
-
-export function NycClock() {
-  const time = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-
-  return (
-    <span className="clock" title="Local time in New York">
-      <span className="clock__dot" aria-hidden />
-      NYC <time className="inline-block min-w-[5.6em]">{time}</time>
-    </span>
   );
 }

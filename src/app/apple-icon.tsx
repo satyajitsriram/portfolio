@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { PROFILE } from "@/content/site";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
@@ -20,7 +21,7 @@ export default function AppleIcon() {
           letterSpacing: "-0.04em",
         }}
       >
-        SS
+        {PROFILE.monogram}
       </div>
     ),
     size,

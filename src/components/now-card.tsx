@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { RelativeTime } from "@/components/relative-time";
 import { WorkCard } from "@/components/work-card";
+import { LABELS } from "@/content/site";
 import { getLastPlayed } from "@/lib/spotify";
 
 /** Spotify last-played card when Spotify env vars are set, otherwise the project card. */
@@ -15,7 +16,7 @@ export async function NowCard() {
         target="_blank"
         rel="noreferrer"
         className="m-widget-card"
-        aria-label={`${track.title} by ${track.artist}, open in Spotify`}
+        aria-label={`${track.title}, ${track.artist}`}
       >
         <span className="m-widget-art">
           {track.image ? (
@@ -31,11 +32,11 @@ export async function NowCard() {
       <div className="m-widget-foot">
         <span className={`m-widget-dot${track.isPlaying ? "" : " m-widget-dot--idle"}`} aria-hidden />
         {track.isPlaying ? (
-          <span>Now playing on Spotify</span>
+          <span>{LABELS.nowPlaying}</span>
         ) : (
           <span>
-            Last played {track.playedAt ? <RelativeTime iso={track.playedAt} /> : "recently"} on
-            Spotify
+            {LABELS.lastPlayed} {track.playedAt ? <RelativeTime iso={track.playedAt} /> : null}{" "}
+            {LABELS.onSpotify}
           </span>
         )}
       </div>

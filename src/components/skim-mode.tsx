@@ -11,8 +11,8 @@ import {
   type ReactNode,
 } from "react";
 import { CopyEmailButton } from "@/components/copy-email-button";
-import { EXPERIENCE, COMPANIES, SITE } from "@/lib/site";
-import { RESUME, TOP_SKILLS } from "@/lib/resume";
+import { FEATURES } from "@/content/features";
+import { EXPERIENCE, LABELS, PAGE_COPY, PROFILE, SKIM } from "@/content/site";
 
 const STORAGE_KEY = "portfolio-skim-mode";
 const listeners = new Set<() => void>();
@@ -34,6 +34,7 @@ function urlSkim() {
 }
 
 function getSnapshot() {
+  if (!FEATURES.skim) return false;
   return urlSkim() || localStorage.getItem(STORAGE_KEY) === "on";
 }
 
@@ -93,77 +94,66 @@ export function SkimToggle() {
       aria-pressed={onHome && skimActive}
       title="A 10 second view for recruiters"
     >
-      {onHome && skimActive ? "Full view" : "Skim"}
+      {onHome && skimActive ? LABELS.fullView : LABELS.skim}
     </button>
   );
 }
 
-const WINS = [
-  "Architected and led a clinical AI agent (Python, Django, Azure OpenAI) that lets doctors chat with a patient's full record, live across multiple medical practices.",
-  "Raised retrieval recall from 72% to 100% with 75% fewer model calls via deterministic search over a Redis index; made indexing 11-15x faster with prompt caching.",
-  "Delivered a B2B inventory platform (React, FastAPI, PostgreSQL) at Marvel Technologies, eliminating 40% of manual inventory operations.",
-];
-
 function SkimView({ onExit }: { onExit: () => void }) {
-  const ms = RESUME.education[0];
+  const { resume } = PAGE_COPY;
 
   return (
     <div className="m-prose skim">
       <div className="appear">
-        <p className="m-col-title">10 second view</p>
-        <strong className="m-name">{SITE.name}</strong>
-        <p className="m-role">Software Development Engineer at Kennar Health · New York, NY</p>
-        <p>
-          Software engineer with 3+ years building production full-stack apps and agentic AI
-          systems.
-        </p>
+        <p className="m-col-title">{SKIM.eyebrow}</p>
+        <h1 className="m-name">{PROFILE.name}</h1>
+        <p className="m-role">{SKIM.role}</p>
+        <p>{SKIM.summary}</p>
       </div>
 
       <div className="appear" style={{ animationDelay: "0.08s" }}>
-        <h2 className="m-h2">Stack</h2>
+        <h2 className="m-h2">{SKIM.stackTitle}</h2>
         <ul className="cs-stack">
-          {TOP_SKILLS.map((s) => (
+          {SKIM.stack.map((s) => (
             <li key={s}>{s}</li>
           ))}
         </ul>
       </div>
 
       <div className="appear" style={{ animationDelay: "0.16s" }}>
-        <h2 className="m-h2">Top wins</h2>
+        <h2 className="m-h2">{SKIM.winsTitle}</h2>
         <ol className="m-list skim-wins">
-          {WINS.map((w) => (
+          {SKIM.wins.map((w) => (
             <li key={w}>{w}</li>
           ))}
         </ol>
       </div>
 
       <div className="appear" style={{ animationDelay: "0.24s" }}>
-        <h2 className="m-h2">Experience</h2>
+        <h2 className="m-h2">{SKIM.experienceTitle}</h2>
         <ul className="m-xp">
           {EXPERIENCE.map((x) => (
             <li key={x.company}>
-              <span className="m-xp-company">{COMPANIES[x.company].shortName}</span>
+              <span className="m-xp-company">{x.company}</span>
               <span className="m-xp-role">{x.role}</span>
               <span className="m-xp-dates">{x.dates}</span>
             </li>
           ))}
         </ul>
-        <p className="skim-edu">
-          M.S. Applied Informatics, NYU Tandon, {ms.date}. GPA 3.95 / 4.00.
-        </p>
+        <p className="skim-edu">{SKIM.education}</p>
       </div>
 
       <div className="appear skim-actions" style={{ animationDelay: "0.32s" }}>
-        <a href="/resume.pdf" download="Satyajit-Sriram-Resume.pdf" className="skim-primary">
-          Download resume (PDF)
+        <a href={resume.pdf} download={resume.pdfName} className="skim-primary">
+          {SKIM.download}
         </a>
-        <CopyEmailButton variant="inline" label="Copy email" />
-        <a href={SITE.linkedIn} target="_blank" rel="noreferrer">
+        <CopyEmailButton variant="inline" label={LABELS.copyEmail} />
+        <a href={PROFILE.linkedIn} target="_blank" rel="noreferrer">
           LinkedIn
         </a>
-        <Link href="/projects">Projects</Link>
+        <Link href="/projects">{PAGE_COPY.projects.title}</Link>
         <button type="button" className="m-link-btn" onClick={onExit}>
-          Full view
+          {SKIM.exit}
         </button>
       </div>
     </div>

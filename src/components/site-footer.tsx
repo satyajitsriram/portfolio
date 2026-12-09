@@ -3,18 +3,19 @@ import { CopyrightYear } from "@/components/copyright-year";
 import { LastDeployed } from "@/components/last-deployed";
 import { SkimToggle } from "@/components/skim-mode";
 import { ThemeCycle } from "@/components/theme-cycle";
-import { SITE } from "@/lib/site";
+import { FEATURES } from "@/content/features";
+import { LABELS, PROFILE } from "@/content/site";
 
 export function SiteFooter() {
   return (
     <footer className="m-footer">
       <p>
-        <CopyrightYear /> © {SITE.name}
+        <CopyrightYear /> © {PROFILE.name}
       </p>
       <div className="m-footer-links">
         <ThemeCycle />
-        <SkimToggle />
-        <Link href="/changelog">Changelog</Link>
+        {FEATURES.skim ? <SkimToggle /> : null}
+        <Link href="/changelog">{LABELS.changelog}</Link>
         <span className="m-footer-deployed">
           <LastDeployed />
         </span>

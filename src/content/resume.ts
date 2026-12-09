@@ -1,4 +1,4 @@
-/** Resume content sourced from Satyajit_Sriram_Resume_General PDF only. */
+/** Resume content, transcribed from the resume PDF. Renders /resume and, via `npm run resume:pdf`, public/resume.pdf. */
 
 export const RESUME = {
   name: "Satyajit Sriram",
@@ -112,14 +112,3 @@ export const RESUME = {
     },
   ],
 } as const;
-
-export const TOP_SKILLS = [
-  "TypeScript",
-  "Python",
-  "React",
-  "Next.js",
-  "PostgreSQL",
-  "Agentic AI",
-  "Azure OpenAI",
-  "Django",
-] as const;

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { formatNoteDate, getAllNotes, getNoteBySlug, getNoteSlugs } from "@/lib/markdown";
-import { SITE } from "@/lib/site";
+import { PAGE_COPY, PROFILE } from "@/content/site";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: note.title,
       description: note.summary,
       publishedTime: note.date,
-      authors: [SITE.name],
+      authors: [PROFILE.name],
     },
   };
 }
@@ -43,13 +43,13 @@ export default async function NotePage({ params }: PageProps) {
       <article className="m-prose">
         <div className="appear">
           <Link href="/notes" className="m-back">
-            &#8592; Notes
+            &#8592; {PAGE_COPY.note.back}
           </Link>
         </div>
         <header className="appear" style={{ animationDelay: "0.08s" }}>
           <h1 className="m-article-title">{note.title}</h1>
           <p className="m-meta">
-            <time dateTime={note.date}>{formatNoteDate(note.date)}</time> · {note.minutes} min read
+            <time dateTime={note.date}>{formatNoteDate(note.date)}</time> · {note.minutes} {PAGE_COPY.note.readTime}
           </p>
         </header>
         <div
@@ -59,7 +59,7 @@ export default async function NotePage({ params }: PageProps) {
         />
         {others.length > 0 ? (
           <aside className="m-article-more appear" style={{ animationDelay: "0.24s" }}>
-            <p className="m-col-title">Keep reading</p>
+            <p className="m-col-title">{PAGE_COPY.notes.more}</p>
             {others.map((n) => (
               <p key={n.slug}>
                 <Link href={`/notes/${n.slug}`}>{n.title}</Link>

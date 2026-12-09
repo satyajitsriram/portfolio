@@ -5,25 +5,18 @@ import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useSkim } from "@/components/skim-mode";
-import { CASE_STUDIES } from "@/lib/projects";
-import { SITE } from "@/lib/site";
+import { FEATURES } from "@/content/features";
+import { LABELS, PAGES, PAGE_COPY, PROFILE } from "@/content/site";
 
 export type MenuNote = { slug: string; title: string };
+export type MenuProject = { slug: string; name: string; tagline: string };
 
 type CommandMenuProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   notes: MenuNote[];
+  projects: MenuProject[];
 };
-
-const PAGES = [
-  { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects" },
-  { label: "Notes", href: "/notes" },
-  { label: "Now", href: "/now" },
-  { label: "Resume", href: "/resume" },
-  { label: "Changelog", href: "/changelog" },
-];
 
 function Item({
   children,
@@ -44,7 +37,7 @@ function Item({
   );
 }
 
-export function CommandMenu({ open, onOpenChange, notes }: CommandMenuProps) {
+export function CommandMenu({ open, onOpenChange, notes, projects }: CommandMenuProps) {
   const router = useRouter();
   const pathname = usePathname();
   const { setTheme, resolvedTheme } = useTheme();
@@ -96,10 +89,10 @@ export function CommandMenu({ open, onOpenChange, notes }: CommandMenuProps) {
   const copyEmail = () =>
     run(async () => {
       try {
-        await navigator.clipboard.writeText(SITE.email);
-        showToast(`Copied ${SITE.email}`);
+        await navigator.clipboard.writeText(PROFILE.email);
+        showToast(`${LABELS.copied} ${PROFILE.email}`);
       } catch {
-        showToast("Could not copy");
+        showToast(LABELS.copyFailed);
       }
     });
 
@@ -115,7 +108,7 @@ export function CommandMenu({ open, onOpenChange, notes }: CommandMenuProps) {
             onClick={(e) => e.stopPropagation()}
           >
             <Command label="Command menu" className="cmd-root" loop>
-              <Command.Input placeholder="Type a command or search..." className="cmd-input" autoFocus />
+              <Command.Input placeholder={LABELS.commandPlaceholder} className="cmd-input" autoFocus />
               <Command.List className="cmd-list">
                 <Command.Empty className="cmd-empty">No results.</Command.Empty>
 
@@ -128,7 +121,7 @@ export function CommandMenu({ open, onOpenChange, notes }: CommandMenuProps) {
                 </Command.Group>
 
                 <Command.Group heading="Projects" className="cmd-group">
-                  {CASE_STUDIES.map((c) => (
+                  {projects.map((c) => (
                     <Item
                       key={c.slug}
                       value={`project ${c.name} ${c.tagline}`}
@@ -151,7 +144,7 @@ export function CommandMenu({ open, onOpenChange, notes }: CommandMenuProps) {
                 ) : null}
 
                 <Command.Group heading="Actions" className="cmd-group">
-                  <Item value="copy email" hint={SITE.email} onSelect={copyEmail}>
+                  <Item value="copy email" hint={PROFILE.email} onSelect={copyEmail}>
                     Copy email
                   </Item>
                   <Item
@@ -161,33 +154,35 @@ export function CommandMenu({ open, onOpenChange, notes }: CommandMenuProps) {
                   >
                     Toggle theme
                   </Item>
-                  <Item
-                    value="skim mode recruiter 10 second view"
-                    hint={skimActive && pathname === "/" ? "On" : "10 second view"}
-                    onSelect={() =>
-                      run(() => {
-                        const on = pathname === "/" ? !skimActive : true;
-                        setSkim(on);
-                        if (pathname !== "/") router.push("/");
-                      })
-                    }
-                  >
-                    Skim mode
-                  </Item>
+                  {FEATURES.skim ? (
+                    <Item
+                      value="skim mode recruiter 10 second view"
+                      hint={skimActive && pathname === "/" ? "On" : "10 second view"}
+                      onSelect={() =>
+                        run(() => {
+                          const on = pathname === "/" ? !skimActive : true;
+                          setSkim(on);
+                          if (pathname !== "/") router.push("/");
+                        })
+                      }
+                    >
+                      Skim mode
+                    </Item>
+                  ) : null}
                   <Item value="open resume" onSelect={() => go("/resume")}>
                     Open resume
                   </Item>
                   <Item
                     value="download resume pdf"
                     hint="PDF, 1 page"
-                    onSelect={() => run(() => window.open("/resume.pdf", "_blank", "noopener"))}
+                    onSelect={() => run(() => window.open(PAGE_COPY.resume.pdf, "_blank", "noopener"))}
                   >
                     Download resume
                   </Item>
                   <Item
                     value="linkedin"
                     hint="linkedin.com"
-                    onSelect={() => run(() => window.open(SITE.linkedIn, "_blank", "noopener"))}
+                    onSelect={() => run(() => window.open(PROFILE.linkedIn, "_blank", "noopener"))}
                   >
                     Open LinkedIn
                   </Item>

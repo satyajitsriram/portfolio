@@ -3,7 +3,7 @@ title: Now
 summary: A dated log of what Satyajit Sriram is building.
 ---
 
-Newest first. Each entry is a level-two heading with a date (`YYYY-MM-DD` or `YYYY-MM`) followed by short bullets.
+Newest first. Each entry is a level-two heading with a date (`YYYY-MM-DD` or `YYYY-MM`) followed by short bullets. Text above the first entry is not shown.
 
 ## 2026-12-09
 

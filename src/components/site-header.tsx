@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CommandMenu, type MenuNote } from "@/components/command-menu";
+import { CommandMenu, type MenuNote, type MenuProject } from "@/components/command-menu";
+import { LABELS, NAV } from "@/content/site";
 
-export function SiteHeader({ notes }: { notes: MenuNote[] }) {
+export function SiteHeader({ notes, projects }: { notes: MenuNote[]; projects: MenuProject[] }) {
   const [open, setOpen] = useState(false);
 
   return (
     <>
       <a href="#main" className="skip-link">
-        Skip to content
+        {LABELS.skipToContent}
       </a>
       <div className="blur-veil" aria-hidden>
         <span />
@@ -18,10 +19,11 @@ export function SiteHeader({ notes }: { notes: MenuNote[] }) {
         <span />
       </div>
       <nav className="top-nav" aria-label="Primary">
-        <Link href="/">home</Link>
-        <Link href="/projects">projects</Link>
-        <Link href="/notes">notes</Link>
-        <Link href="/resume">resume</Link>
+        {NAV.map((item) => (
+          <Link key={item.href} href={item.href}>
+            {item.label}
+          </Link>
+        ))}
         <button
           type="button"
           className="top-nav-k"
@@ -30,10 +32,10 @@ export function SiteHeader({ notes }: { notes: MenuNote[] }) {
           aria-keyshortcuts="Meta+K Control+K"
           title="Command menu (⌘K or Ctrl K)"
         >
-          ⌘K
+          {LABELS.commandHint}
         </button>
       </nav>
-      <CommandMenu open={open} onOpenChange={setOpen} notes={notes} />
+      <CommandMenu open={open} onOpenChange={setOpen} notes={notes} projects={projects} />
     </>
   );
 }

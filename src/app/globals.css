@@ -2683,3 +2683,55 @@ body {
   align-items: center;
   gap: 8px;
 }
+
+/* Semantic headings that keep the inline bold look */
+
+.m-prose h1.m-name,
+.m-prose .m-section {
+  display: block;
+  margin: 0;
+  font-size: 16px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--m-link);
+}
+
+.m-prose h1.m-name {
+  letter-spacing: -0.025em;
+}
+
+@media (max-width: 640px) {
+  .m-prose h1.m-name,
+  .m-prose .m-section {
+    font-size: 14px;
+    line-height: 24px;
+  }
+}
+
+.cs-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 32px 0 0;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.dark .cs-body img {
+  border-color: #2a2b2f;
+}
+
+.m-photo--img {
+  position: relative;
+  overflow: hidden;
+  background: none;
+}
+
+.m-photo--img:hover {
+  background: none;
+}
+
+.m-photo--img img {
+  object-fit: cover;
+}

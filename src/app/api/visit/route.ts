@@ -1,3 +1,4 @@
+import { FEATURES } from "@/content/features";
 import { formatVisit, isVisitStoreConfigured, swapLastVisit } from "@/lib/visit-store";
 
 const BOT = /bot|crawl|spider|slurp|preview|lighthouse|headless/i;
@@ -12,7 +13,7 @@ function decode(value: string | null) {
 }
 
 export async function POST(request: Request) {
-  if (!isVisitStoreConfigured()) return new Response(null, { status: 204 });
+  if (!FEATURES.lastVisit || !isVisitStoreConfigured()) return new Response(null, { status: 204 });
 
   const city = decode(request.headers.get("x-vercel-ip-city"));
   const country = decode(request.headers.get("x-vercel-ip-country"));

@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { FEATURES } from "@/content/features";
 
 export type SpotifyTrack = {
   title: string;
@@ -22,7 +23,7 @@ const NOW_PLAYING_URL = "https://api.spotify.com/v1/me/player/currently-playing"
 const RECENTLY_PLAYED_URL = "https://api.spotify.com/v1/me/player/recently-played?limit=1";
 
 export function isSpotifyConfigured() {
-  return Boolean(
+  return FEATURES.spotify && Boolean(
     process.env.SPOTIFY_CLIENT_ID &&
       process.env.SPOTIFY_CLIENT_SECRET &&
       process.env.SPOTIFY_REFRESH_TOKEN,

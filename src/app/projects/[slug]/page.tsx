@@ -2,22 +2,23 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AgentDiagram } from "@/components/agent-diagram";
+import { FlowDiagram } from "@/components/agent-diagram";
 import { SiteFooter } from "@/components/site-footer";
-import { CASE_STUDIES, getCaseStudy } from "@/lib/projects";
+import { PAGE_COPY } from "@/content/site";
+import { getAllCaseStudies, getCaseStudy, getCaseStudySlugs } from "@/lib/markdown";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
 export function generateStaticParams() {
-  return CASE_STUDIES.map((c) => ({ slug: c.slug }));
+  return getCaseStudySlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const study = getCaseStudy(slug);
-  if (!study) return { title: "Project" };
+  const study = await getCaseStudy(slug);
+  if (!study) return {};
   return {
     title: study.name,
     description: study.summary,
@@ -32,18 +33,19 @@ function stagger(n: number) {
 
 export default async function CaseStudyPage({ params }: PageProps) {
   const { slug } = await params;
-  const study = getCaseStudy(slug);
+  const study = await getCaseStudy(slug);
   if (!study) notFound();
 
-  const index = CASE_STUDIES.findIndex((c) => c.slug === study.slug);
-  const next = CASE_STUDIES[(index + 1) % CASE_STUDIES.length];
+  const copy = PAGE_COPY.caseStudy;
+  const all = getAllCaseStudies();
+  const next = all[(all.findIndex((c) => c.slug === study.slug) + 1) % all.length];
 
   return (
     <>
       <article className="m-prose">
         <div className="appear" style={stagger(0)}>
           <Link href="/projects" className="m-back">
-            &#8592; Projects
+            &#8592; {copy.back}
           </Link>
         </div>
 
@@ -65,45 +67,30 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 priority
               />
             </figure>
-          ) : (
-            <AgentDiagram />
-          )}
+          ) : study.diagram ? (
+            <FlowDiagram diagram={study.diagram} />
+          ) : null}
         </div>
 
-        <section className="appear" style={stagger(3)}>
-          <h2 className="m-h2">Problem</h2>
-          {study.problem.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-        </section>
+        <div
+          className="m-article cs-body appear"
+          style={stagger(3)}
+          dangerouslySetInnerHTML={{ __html: study.html }}
+        />
 
         <section className="appear" style={stagger(4)}>
-          <h2 className="m-h2">What I built</h2>
-          <ul className="m-list">
-            {study.built.map((b) => (
-              <li key={b}>{b}</li>
-            ))}
-          </ul>
-          {study.gallery?.map((g) => (
-            <figure key={g.src} className="cs-figure">
-              <Image src={g.src} alt={g.alt} width={g.width} height={g.height} sizes="(max-width: 704px) 100vw, 656px" />
-            </figure>
-          ))}
-        </section>
-
-        <section className="appear" style={stagger(5)}>
-          <h2 className="m-h2">Stack</h2>
-          <ul className="cs-stack" aria-label="Stack">
+          <h2 className="m-h2">{copy.stack}</h2>
+          <ul className="cs-stack" aria-label={copy.stack}>
             {study.stack.map((s) => (
               <li key={s}>{s}</li>
             ))}
           </ul>
         </section>
 
-        <section className="appear" style={stagger(6)}>
+        <section className="appear" style={stagger(5)}>
           {study.live ? (
             <p>
-              Try it at{" "}
+              {copy.live}{" "}
               <a href={study.live.href} target="_blank" rel="noreferrer">
                 {study.live.label}
               </a>
@@ -112,12 +99,14 @@ export default async function CaseStudyPage({ params }: PageProps) {
           ) : null}
           {study.note ? (
             <p>
-              More in the note <Link href={study.note.href}>{study.note.label}</Link>.
+              {copy.note} <Link href={study.note.href}>{study.note.label}</Link>.
             </p>
           ) : null}
-          <p className="m-next">
-            Next: <Link href={`/projects/${next.slug}`}>{next.name}</Link>
-          </p>
+          {next && next.slug !== study.slug ? (
+            <p className="m-next">
+              {copy.next} <Link href={`/projects/${next.slug}`}>{next.name}</Link>
+            </p>
+          ) : null}
         </section>
       </article>
       <SiteFooter />

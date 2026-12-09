@@ -1,10 +1,11 @@
 "use client";
 
+import { LABELS } from "@/content/site";
 import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
 
 const ORDER = ["system", "light", "dark"] as const;
-const LABEL: Record<string, string> = { system: "System", light: "Light", dark: "Dark" };
+const LABEL: Record<string, string> = LABELS.themes;
 
 const noop = () => () => {};
 
@@ -22,7 +23,7 @@ export function ThemeCycle() {
       }}
       aria-label="Change color theme"
     >
-      Theme: <span className="m-dotted">{LABEL[current] ?? "System"}</span>
+      {LABELS.theme}: <span className="m-dotted">{LABEL[current] ?? LABEL.system}</span>
     </button>
   );
 }

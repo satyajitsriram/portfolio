@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { LABELS } from "@/content/site";
 import { formatRelativeTime, getDeployInfo } from "@/lib/deploy";
 
 export function LastDeployed() {
@@ -20,7 +21,7 @@ export function LastDeployed() {
 
   return (
     <span>
-      Deployed <time dateTime={info.deployedAt}>{relative}</time>
+      {LABELS.deployed} <time dateTime={info.deployedAt}>{relative}</time>
     </span>
   );
 }

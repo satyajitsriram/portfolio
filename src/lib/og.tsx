@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { SITE } from "@/lib/site";
+import { PROFILE } from "@/content/site";
 import { getSiteUrl } from "@/lib/site-url";
 
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -48,11 +48,11 @@ export function renderOg({ eyebrow, title, subtitle }: OgProps) {
                 letterSpacing: "-0.04em",
               }}
             >
-              SS
+              {PROFILE.monogram}
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <div style={{ fontSize: 26, fontWeight: 500, letterSpacing: "-0.02em" }}>{SITE.name}</div>
-              <div style={{ fontSize: 22, color: "#6b7280" }}>{SITE.title}</div>
+              <div style={{ fontSize: 26, fontWeight: 500, letterSpacing: "-0.02em" }}>{PROFILE.name}</div>
+              <div style={{ fontSize: 22, color: "#6b7280" }}>{PROFILE.title}</div>
             </div>
           </div>
           <div style={{ fontSize: 22, color: "#9ca3af" }}>{host}</div>

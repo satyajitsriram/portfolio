@@ -7,7 +7,7 @@ type PathResponse = {
   arrival?: { minutesLabel: string };
 };
 
-export function PathTrainLine() {
+export function PathTrainLine({ label: prefix }: { label: string }) {
   const [label, setLabel] = useState<string | null>(null);
 
   useEffect(() => {
@@ -33,7 +33,7 @@ export function PathTrainLine() {
 
   return (
     <p className="meta-line text-xs text-muted">
-      Next PATH from Journal Square: <span className="text-foreground">{label}</span>
+      {prefix} <span className="text-foreground">{label}</span>
     </p>
   );
 }

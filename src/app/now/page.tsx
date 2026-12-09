@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site-footer";
-import { getNowEntries } from "@/lib/now";
+import { PAGE_COPY } from "@/content/site";
+import { getNowEntries } from "@/lib/markdown";
+
+const copy = PAGE_COPY.now;
 
 export const metadata: Metadata = {
-  title: "Now",
-  description: "A dated log of what Satyajit Sriram is building.",
+  title: copy.title,
+  description: copy.description,
   alternates: { canonical: "/now" },
 };
 
@@ -15,8 +18,8 @@ export default async function NowPage() {
     <>
       <div className="m-prose">
         <header className="appear">
-          <h1 className="m-page-title">Now</h1>
-          <p className="m-role">A dated log of what I am building</p>
+          <h1 className="m-page-title">{copy.title}</h1>
+          <p className="m-role">{copy.subtitle}</p>
         </header>
         <ol className="m-log appear" style={{ animationDelay: "0.1s" }}>
           {entries.map((e) => (

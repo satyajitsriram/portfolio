@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 const SESSION_KEY = "portfolio-last-visit";
 
-export function LastVisitLine() {
+export function LastVisitLine({ label }: { label: string }) {
   const [city, setCity] = useState<string | null>(null);
 
   useEffect(() => {
@@ -37,7 +37,7 @@ export function LastVisitLine() {
 
   return (
     <p className="meta-line">
-      Last visit from <span className="text-foreground">{city}</span>
+      {label} <span className="text-foreground">{city}</span>
     </p>
   );
 }

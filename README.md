@@ -28,6 +28,63 @@ The Connect section shows the city of the previous visitor, for example "Last vi
 2. Make sure the project has `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. The `KV_REST_API_URL` and `KV_REST_API_TOKEN` names that some integrations create also work.
 3. Redeploy. The line stays hidden until there is a previous visit, and it never shows locally because the geo headers only exist on Vercel.
 
+## How to edit content
+
+All copy lives in `src/content/`. Components only read from it, so changing the site never means editing a component.
+
+| What | File |
+| --- | --- |
+| Name, title, email, LinkedIn, location, monogram, SEO description | `src/content/site.ts` (`PROFILE`) |
+| Home intro, location line, Building and Projects columns, Now and Connect text | `src/content/site.ts` (`HOME`) |
+| Nav links and the page list used by the command menu and sitemap | `src/content/site.ts` (`NAV`, `PAGES`) |
+| Project card on the home page (Subtext, Jobzy) | `src/content/site.ts` (`SHOWCASE`) |
+| Skim view: role, stack, top wins, education | `src/content/site.ts` (`SKIM`) |
+| Experience list (skim view) | `src/content/site.ts` (`EXPERIENCE`) |
+| Page headings, Open Graph image text, small labels | `src/content/site.ts` (`PAGE_COPY`, `OG`, `LABELS`) |
+| Full resume (`/resume` and the PDF) | `src/content/resume.ts` |
+| Notes | `src/content/notes/<slug>.md` |
+| Case studies | `src/content/projects/<slug>.md` |
+| Now log | `src/content/now.md` |
+| Changelog | `src/content/changelog.md` |
+| Optional features on or off | `src/content/features.ts` |
+
+Text in `site.ts` accepts inline links written as `[label](/path)` or `[label](https://...)`.
+
+**Add a note.** Create `src/content/notes/my-note.md`:
+
+```md
+---
+title: My note
+date: 2026-12-09
+summary: One sentence for the notes list and search previews.
+blurb: A short line for the home Writing column.
+---
+
+Body in markdown. Use `##` for section headings.
+```
+
+It appears at `/notes/my-note`, in the notes list, the command menu, the sitemap and with its own Open Graph image. The two newest notes show in the home Writing column.
+
+**Add a case study.** Create `src/content/projects/my-project.md`. The front matter holds `name`, `tagline`, `meta`, `summary`, `order` (position in the list), `stack` (a list), and optionally `image` (`src`, `alt`, `width`, `height`, with the file in `public/`), `live` (`href`, `label`), `note` (`href`, `label`) or a `diagram` (see `clinical-ai-agent.md`). The body is markdown, usually `## Problem` and `## What I built`. To show it on the home page, add it to `HOME.columns.projects.items` in `site.ts`.
+
+**Add a now entry.** Add a section to the top of `src/content/now.md` with a `## YYYY-MM-DD` (or `## YYYY-MM`) heading and a few bullets.
+
+**Turn features on or off.** Edit `src/content/features.ts`:
+
+```ts
+export const FEATURES = {
+  spotify: true,    // Spotify card (also needs SPOTIFY_* env vars)
+  lastVisit: true,  // "Last visit from" (also needs UPSTASH_* env vars)
+  skim: true,       // ?skim, command menu and footer Skim link
+  pathTrain: true,  // next PATH train line
+  localTime: true,  // live NYC time
+};
+```
+
+**Headshot.** Add a square photo at `public/headshot.jpg` (at least 384x384) and redeploy. The avatar tile shows it in place of the monogram; delete the file to go back. The path is `PROFILE.headshot` in `site.ts`.
+
+After changing `resume.ts`, regenerate the PDF (see Resume below). The favicon is `src/app/icon.svg`.
+
 ## Spotify last-played card
 
 The home page card under "Now" shows the track playing on Spotify, or the last one played. When the Spotify variables are missing, it shows the Subtext and Jobzy project card instead. The data comes from `src/lib/spotify.ts`, is cached for 60 seconds, and is also served as JSON at `/api/spotify`.

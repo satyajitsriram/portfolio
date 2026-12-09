@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
+import { PAGE_COPY } from "@/content/site";
 import { formatNoteDate, getAllNotes } from "@/lib/markdown";
 
+const copy = PAGE_COPY.notes;
+
 export const metadata: Metadata = {
-  title: "Notes",
-  description: "Short notes on what Satyajit Sriram builds, written from his own work.",
+  title: copy.title,
+  description: copy.description,
   alternates: { canonical: "/notes" },
 };
 
@@ -16,11 +19,11 @@ export default function NotesIndexPage() {
     <>
       <div className="m-prose">
         <header className="appear">
-          <h1 className="m-page-title">Notes</h1>
-          <p className="m-role">Short writeups on things I have built</p>
+          <h1 className="m-page-title">{copy.title}</h1>
+          <p className="m-role">{copy.subtitle}</p>
         </header>
         {notes.length === 0 ? (
-          <p className="appear">No notes yet.</p>
+          <p className="appear">{copy.empty}</p>
         ) : (
           <ul className="m-index appear" style={{ animationDelay: "0.1s" }}>
             {notes.map((note) => (

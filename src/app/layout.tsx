@@ -6,8 +6,8 @@ import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site-header";
 import { SkimProvider } from "@/components/skim-mode";
 import { ThemeProvider } from "@/components/theme-provider";
-import { getAllNotes } from "@/lib/markdown";
-import { SITE } from "@/lib/site";
+import { getAllCaseStudies, getAllNotes } from "@/lib/markdown";
+import { PROFILE } from "@/content/site";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -31,42 +31,30 @@ const inter = localFont({
   variable: "--font-sans",
 });
 
-const description =
-  "Satyajit Sriram is a software engineer in New York building production full-stack apps and agentic AI systems in Python, TypeScript, React, Node.js and PostgreSQL.";
+const description = PROFILE.description;
+const defaultTitle = `${PROFILE.name}, ${PROFILE.title}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: `${SITE.name}, Software Engineer`,
-    template: `%s · ${SITE.name}`,
+    default: defaultTitle,
+    template: `%s · ${PROFILE.name}`,
   },
   description,
-  applicationName: SITE.name,
-  authors: [{ name: SITE.name, url: getSiteUrl() }],
-  creator: SITE.name,
-  keywords: [
-    "Satyajit Sriram",
-    "Software Engineer",
-    "Full-stack",
-    "Agentic AI",
-    "TypeScript",
-    "Python",
-    "React",
-    "Next.js",
-    "Django",
-    "PostgreSQL",
-    "New York",
-  ],
+  applicationName: PROFILE.name,
+  authors: [{ name: PROFILE.name, url: getSiteUrl() }],
+  creator: PROFILE.name,
+  keywords: [...PROFILE.keywords],
   openGraph: {
     type: "website",
-    siteName: SITE.name,
+    siteName: PROFILE.name,
     locale: "en_US",
-    title: `${SITE.name}, Software Engineer`,
+    title: defaultTitle,
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name}, Software Engineer`,
+    title: defaultTitle,
     description,
   },
   robots: { index: true, follow: true },
@@ -83,6 +71,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const notes = getAllNotes().map(({ slug, title }) => ({ slug, title }));
+  const projects = getAllCaseStudies().map(({ slug, name, tagline }) => ({ slug, name, tagline }));
 
   return (
     <html
@@ -93,7 +82,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full font-sans antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <SkimProvider>
-            <SiteHeader notes={notes} />
+            <SiteHeader notes={notes} projects={projects} />
             <main id="main" className="flex-1">
               {children}
             </main>

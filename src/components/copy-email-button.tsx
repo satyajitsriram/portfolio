@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { SITE } from "@/lib/site";
+import { LABELS, PROFILE } from "@/content/site";
 
 type CopyEmailButtonProps = {
   variant?: "primary" | "quiet" | "inline";
@@ -13,7 +13,7 @@ export function CopyEmailButton({ variant = "quiet", label }: CopyEmailButtonPro
 
   const copy = useCallback(async () => {
     try {
-      await navigator.clipboard.writeText(SITE.email);
+      await navigator.clipboard.writeText(PROFILE.email);
       setCopied("ok");
     } catch {
       setCopied("fail");
@@ -31,14 +31,14 @@ export function CopyEmailButton({ variant = "quiet", label }: CopyEmailButtonPro
         }
         title={variant === "inline" ? "Click to copy" : undefined}
       >
-        {label ?? (variant === "primary" ? "Copy email" : SITE.email)}
+        {label ?? (variant === "primary" ? LABELS.copyEmail : PROFILE.email)}
       </button>
       <span
         className={`toast-pop ${copied ? "is-visible" : ""}`}
         role="status"
         aria-live="polite"
       >
-        {copied === "fail" ? "Could not copy" : `Copied ${SITE.email}`}
+        {copied === "fail" ? LABELS.copyFailed : `${LABELS.copied} ${PROFILE.email}`}
       </span>
     </span>
   );
