@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
-import { fetchNextFromJournalSquare } from "@/lib/path";
+import { fetchNextTrainsFromJournalSquare } from "@/lib/path";
 
 export async function GET() {
   try {
-    const arrival = await fetchNextFromJournalSquare();
-    if (!arrival) {
+    const trains = await fetchNextTrainsFromJournalSquare();
+    if (!trains) {
       return NextResponse.json({ ok: false });
     }
-    return NextResponse.json({ ok: true, arrival });
+    return NextResponse.json({ ok: true, ...trains });
   } catch {
     return NextResponse.json({ ok: false });
   }
