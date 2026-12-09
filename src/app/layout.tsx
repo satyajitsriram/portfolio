@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site-header";
 import { SkimProvider } from "@/components/skim-mode";
 import { ThemeProvider } from "@/components/theme-provider";
+import { getAllNotes } from "@/lib/markdown";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -37,6 +38,8 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const notes = getAllNotes().map(({ slug, title }) => ({ slug, title }));
+
   return (
     <html
       lang="en"
@@ -46,8 +49,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full font-sans antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <SkimProvider>
-            <SiteHeader />
-            <main className="flex-1">{children}</main>
+            <SiteHeader notes={notes} />
+            <main id="main" className="flex-1">
+              {children}
+            </main>
           </SkimProvider>
         </ThemeProvider>
       </body>
