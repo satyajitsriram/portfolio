@@ -12,6 +12,8 @@ export const PROFILE = {
   location: "New York, NY",
   timeZone: "America/New_York",
   timeZoneLabel: "NYC",
+  /** Used for the weather next to the local time. */
+  coordinates: { latitude: 40.7128, longitude: -74.006 },
   email: "ss17492@nyu.edu",
   linkedIn: "https://linkedin.com/in/satyajitsriram",
   /** Fallback canonical URL. NEXT_PUBLIC_SITE_URL or the Vercel production URL wins when set. */
@@ -109,9 +111,58 @@ export const HOME = {
     links: "Find me on [LinkedIn](https://linkedin.com/in/satyajitsriram).",
     reach: "Reach out at",
     localTime: "local time in NYC",
+    weather: {
+      kinds: {
+        clear: "clear",
+        partly: "partly cloudy",
+        cloudy: "cloudy",
+        fog: "foggy",
+        drizzle: "drizzle",
+        rain: "rain",
+        snow: "snow",
+        storm: "thunderstorms",
+      },
+      running: "good running weather",
+    },
     lastVisit: "Last visit from",
-    pathTrain: "Next PATH from Journal Square:",
+    path: {
+      label: "Next PATH from Journal Square",
+      destinations: {
+        "33rd Street": "33rd St",
+        "World Trade Center": "WTC",
+        Newark: "Newark",
+      },
+      loading: "Loading…",
+      empty: "No trains scheduled",
+      now: "now",
+      minutes: "min",
+    },
   },
+};
+
+/**
+ * Running section on the home page (Strava). Placeholders in braces are filled in by the component.
+ * The countdown sentence is hidden once the race has started.
+ */
+export const RUNNING = {
+  title: "Running",
+  race: {
+    name: "Tata Mumbai Marathon",
+    dateLabel: "January 17, 2027",
+    /** Race start, used for the countdown. */
+    start: "2027-01-17T05:00:00+05:30",
+  },
+  countdown: "Training for the {race} on {date}.",
+  daysToGo: { one: "1 day to go.", other: "{n} days to go." },
+  raceDay: "Race day.",
+  strip: "Weekly distance over the last 26 weeks",
+  thisWeek: "This week",
+  weekOf: "Week of {date}",
+  run: { one: "run", other: "runs" },
+  summary: "{km} km in 26 weeks · {runs} · {pace} /km avg · longest {longest} km",
+  lastRun: "Last run {km} km in {time} at {pace} /km, {date}",
+  fixture: "Sample data (fixture mode)",
+  powered: "Powered by Strava",
 };
 
 /** Project card on the home page (shown when Spotify is off or not configured). */

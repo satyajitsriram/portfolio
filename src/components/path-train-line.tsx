@@ -18,9 +18,16 @@ type PathResponse = {
   groups?: PathDestinationGroup[];
 };
 
-const DESTINATIONS = ["33rd Street", "World Trade Center", "Newark"];
+export type PathCopy = {
+  label: string;
+  destinations: Record<string, string>;
+  loading: string;
+  empty: string;
+  now: string;
+  minutes: string;
+};
 
-export function PathTrainLine({ label: prefix }: { label: string }) {
+export function PathTrainLine({ copy }: { copy: PathCopy }) {
   const [groups, setGroups] = useState<PathDestinationGroup[] | null>(null);
 
   useEffect(() => {
@@ -40,42 +47,37 @@ export function PathTrainLine({ label: prefix }: { label: string }) {
     };
   }, []);
 
-  const visibleGroups = DESTINATIONS.map(
-    (destination) =>
-      groups?.find((group) => group.destination === destination) ?? {
-        destination,
-        departures: [],
-      },
-  );
+  const minutesFor = (seconds: number) => {
+    const minutes = Math.max(0, Math.floor(seconds / 60));
+    return minutes === 0 ? copy.now : `${minutes} ${copy.minutes}`;
+  };
 
   return (
-    <div>
-      <p className="meta-line text-xs text-muted">{prefix}</p>
-      <div className="mt-2 grid gap-4 sm:grid-cols-3">
-        {visibleGroups.map((group) => (
-          <div key={group.destination}>
-            <p className="m-0 text-xs font-medium text-foreground">
-              {group.destination}
-            </p>
-            {group.departures.length > 0 ? (
-              <ul className="m-0 mt-1 list-none p-0 text-xs text-muted">
-                {group.departures.map((departure) => (
-                  <li key={`${departure.departureTime}-${departure.seconds}`}>
-                    {departure.departureTime},{" "}
-                    <span className="text-foreground">
-                      {departure.minutesLabel}
+    <div className="m-path">
+      <p className="meta-line">{copy.label}</p>
+      <dl className="m-path-list">
+        {Object.entries(copy.destinations).map(([destination, short]) => {
+          const departures =
+            groups?.find((group) => group.destination === destination)?.departures ?? [];
+          return (
+            <div key={destination} className="m-path-row">
+              <dt title={destination}>{short}</dt>
+              <dd>
+                {departures.length > 0 ? (
+                  departures.map((departure) => (
+                    <span key={`${departure.departureTime}-${departure.seconds}`} className="m-path-dep">
+                      {departure.departureTime.replace(/\s?[AP]M$/i, "")}{" "}
+                      <span className="m-path-min">({minutesFor(departure.seconds)})</span>
                     </span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="m-0 mt-1 text-xs text-muted">
-                {groups === null ? "Loading next trains…" : "No trains scheduled"}
-              </p>
-            )}
-          </div>
-        ))}
-      </div>
+                  ))
+                ) : (
+                  <span className="m-path-empty">{groups === null ? copy.loading : copy.empty}</span>
+                )}
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
     </div>
   );
 }

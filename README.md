@@ -16,7 +16,8 @@ Every environment variable is optional. Features that need one stay hidden until
 | Variable | Feature |
 | --- | --- |
 | `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN` | Spotify last-played card |
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | "Last visit from" line |
+| `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET`, `STRAVA_REFRESH_TOKEN` | Running section (Strava) |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | "Last visit from" line (also keeps the newest Strava refresh token) |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL for metadata, sitemap and OG images |
 | `BUILD_TIMESTAMP` | "Last deployed" time when `VERCEL_GIT_COMMIT_DATE` is not set |
 
@@ -28,6 +29,10 @@ The Connect section shows the city of the previous visitor, for example "Last vi
 2. Make sure the project has `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. The `KV_REST_API_URL` and `KV_REST_API_TOKEN` names that some integrations create also work.
 3. Redeploy. The line stays hidden until there is a previous visit, and it never shows locally because the geo headers only exist on Vercel.
 
+## Weather and PATH trains
+
+No setup needed. The weather after the local time comes from [Open-Meteo](https://open-meteo.com) (no API key) for `PROFILE.coordinates`, cached for 15 minutes and hidden if the request fails. The PATH rows use public RidePATH data, cached for 45 seconds. Turn either off with `weather` or `pathTrain` in `src/content/features.ts`.
+
 ## How to edit content
 
 All copy lives in `src/content/`. Components only read from it, so changing the site never means editing a component.
@@ -35,7 +40,9 @@ All copy lives in `src/content/`. Components only read from it, so changing the 
 | What | File |
 | --- | --- |
 | Name, title, email, LinkedIn, location, monogram, SEO description | `src/content/site.ts` (`PROFILE`) |
-| Home intro, location line, Building and Projects columns, Now and Connect text | `src/content/site.ts` (`HOME`) |
+| Home intro, location line, Building and Projects columns, Now and Connect text, PATH and weather labels | `src/content/site.ts` (`HOME`) |
+| Running section text and the race countdown (name, date) | `src/content/site.ts` (`RUNNING`) |
+| City used for the weather | `src/content/site.ts` (`PROFILE.coordinates`) |
 | Nav links and the page list used by the command menu and sitemap | `src/content/site.ts` (`NAV`, `PAGES`) |
 | Project card on the home page (Subtext, Jobzy) | `src/content/site.ts` (`SHOWCASE`) |
 | Skim view: role, stack, top wins, education | `src/content/site.ts` (`SKIM`) |
@@ -113,6 +120,40 @@ The home page card under "Now" shows the track playing on Spotify, or the last o
    | `SPOTIFY_CLIENT_ID` | App client ID |
    | `SPOTIFY_CLIENT_SECRET` | App client secret |
    | `SPOTIFY_REFRESH_TOKEN` | `refresh_token` from step 3 |
+
+## Running section (Strava)
+
+Near the top of the home page, the Running section shows the last 26 weeks of runs: a strip of weekly distance bars (hover, tap or use the arrow keys to see a week's km, runs and time), totals, the last run and a countdown to the Tata Mumbai Marathon. It counts `Run`, `TrailRun` and `VirtualRun` activities. Only distance, moving time and the local start date are read from Strava, so no maps or start locations ever reach the site. The data comes from `src/lib/strava.ts` and is cached for an hour to stay well inside Strava's rate limits. When the variables are missing or Strava fails, the section is hidden. Turn it off entirely with `running: false` in `src/content/features.ts`.
+
+1. Create an app at [strava.com/settings/api](https://www.strava.com/settings/api). Set **Authorization Callback Domain** to `127.0.0.1` (or `localhost`) and copy the client ID and secret.
+2. Open this URL in a browser (replace `CLIENT_ID`) and approve access:
+
+   ```
+   https://www.strava.com/oauth/authorize?client_id=CLIENT_ID&response_type=code&redirect_uri=http://127.0.0.1:3000/callback&approval_prompt=force&scope=activity:read_all
+   ```
+
+   `activity:read_all` includes private activities in the totals. Use `scope=activity:read` instead to count only runs visible to everyone or followers.
+3. The browser lands on `http://127.0.0.1:3000/callback?code=...` (the page itself can 404). Copy the `code` query parameter and exchange it for a refresh token:
+
+   ```bash
+   curl -X POST https://www.strava.com/oauth/token \
+     -d client_id=CLIENT_ID \
+     -d client_secret=CLIENT_SECRET \
+     -d code=CODE \
+     -d grant_type=authorization_code
+   ```
+
+4. Set these in Vercel (Project Settings, Environment Variables) and redeploy:
+
+   | Variable | Value |
+   | --- | --- |
+   | `STRAVA_CLIENT_ID` | App client ID |
+   | `STRAVA_CLIENT_SECRET` | App client secret |
+   | `STRAVA_REFRESH_TOKEN` | `refresh_token` from step 3 |
+
+Strava can issue a new refresh token when the old one is used. If Upstash is connected (see "Last visit from"), the newest token is saved there automatically. Without Upstash, if the section disappears after a while, repeat steps 2 to 4.
+
+**Sample data for local work:** run `STRAVA_FIXTURE=1 npm run dev` to fill the section with a generated training block. It is labelled "Sample data (fixture mode)" and is ignored on Vercel production, so it can never ship as real data.
 
 ## Resume
 

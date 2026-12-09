@@ -9,6 +9,8 @@ import { LastVisitLine } from "@/components/last-visit-line";
 import { LocalTime } from "@/components/nyc-clock";
 import { NowCard } from "@/components/now-card";
 import { PathTrainLine } from "@/components/path-train-line";
+import { RunningSection } from "@/components/running-section";
+import { WeatherLine } from "@/components/weather-line";
 import { WorkCard } from "@/components/work-card";
 import { FEATURES } from "@/content/features";
 import { HOME, PROFILE, type ColumnItem } from "@/content/site";
@@ -100,6 +102,12 @@ export function HomePage() {
         </p>
       </div>
 
+      {FEATURES.running ? (
+        <Suspense fallback={null}>
+          <RunningSection style={stagger(5)} />
+        </Suspense>
+      ) : null}
+
       <div className="appear m-columns" style={stagger(5)}>
         <Column title={columns.building.title} items={columns.building.items} />
         <Column title={columns.projects.title} items={columns.projects.items} more={columns.projects.more} />
@@ -140,10 +148,18 @@ export function HomePage() {
         </p>
         <div className="m-reach">
           {connect.reach} <CopyEmailButton variant="inline" />
-          {FEATURES.localTime ? <LocalTime label={connect.localTime} /> : null}
+          {FEATURES.localTime ? (
+            <LocalTime label={connect.localTime}>
+              {FEATURES.weather ? (
+                <Suspense fallback={null}>
+                  <WeatherLine />
+                </Suspense>
+              ) : null}
+            </LocalTime>
+          ) : null}
         </div>
         <div className="m-thin">
-          {FEATURES.pathTrain ? <PathTrainLine label={connect.pathTrain} /> : null}
+          {FEATURES.pathTrain ? <PathTrainLine copy={connect.path} /> : null}
           {FEATURES.lastVisit ? <LastVisitLine label={connect.lastVisit} /> : null}
         </div>
       </div>

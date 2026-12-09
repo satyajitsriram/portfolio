@@ -2861,3 +2861,199 @@ body {
 .m-widget-foot {
   color: var(--m-2);
 }
+
+/* PATH trains: one compact row per destination */
+
+.m-thin .m-path .meta-line {
+  margin: 17.5px 0 6px;
+}
+
+.m-path-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 16px;
+  row-gap: 2px;
+  margin: 0 0 17.5px;
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  color: var(--m-3);
+}
+
+.m-path-row {
+  display: contents;
+}
+
+.m-path-row dt {
+  color: var(--m-2);
+  font-weight: 400;
+}
+
+.m-path-row dd {
+  margin: 0;
+}
+
+.m-path-dep + .m-path-dep::before {
+  content: "·";
+  margin: 0 8px;
+  color: var(--m-3);
+}
+
+.m-path-min,
+.m-path-empty {
+  color: var(--m-3);
+}
+
+.m-path-dep {
+  color: var(--m-2);
+}
+
+@media (max-width: 640px) {
+  .m-path-list {
+    font-size: 13px;
+    column-gap: 12px;
+  }
+
+  .m-path-dep:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+.m-weather-icon {
+  display: inline-block;
+  margin-left: 5px;
+  vertical-align: -1px;
+}
+
+.m-weather-run {
+  color: var(--m-3);
+}
+
+/* Running (Strava) */
+
+.m-run {
+  padding: 32px 0 0;
+}
+
+.m-prose .m-run-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.65;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--m-2);
+}
+
+.m-prose .m-run-lead,
+.m-prose .m-run-line {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--m-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.m-run-days {
+  color: var(--m-link);
+}
+
+.m-run-strip-wrap {
+  margin: 14px 0 12px;
+}
+
+.m-run-strip {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 44px;
+  cursor: crosshair;
+  touch-action: pan-y;
+  border-radius: 2px;
+  outline-offset: 4px;
+}
+
+.m-run-strip:focus-visible {
+  outline: 1px solid var(--m-3);
+}
+
+.m-run-bar {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 1.5px;
+  background: var(--m-3);
+  opacity: 0.35;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.m-run-bar[data-empty] {
+  height: 2px;
+  opacity: 0.25;
+}
+
+.m-run-bar[data-active] {
+  background: var(--m-link);
+  opacity: 1;
+}
+
+.m-prose .m-run-readout {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--m-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.m-run-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.m-run-fixture {
+  font-size: 12px;
+  color: var(--m-3);
+}
+
+.m-prose .m-run-powered {
+  display: inline-flex;
+  opacity: 0.55;
+  transition: opacity 0.15s ease;
+}
+
+.m-prose .m-run-powered:hover {
+  opacity: 0.9;
+}
+
+.m-run-logo {
+  display: block;
+  height: 10px;
+  width: auto;
+}
+
+.m-run-logo--dark,
+.dark .m-run-logo--light {
+  display: none;
+}
+
+.dark .m-run-logo--dark {
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .m-prose .m-run-lead,
+  .m-prose .m-run-line {
+    font-size: 13px;
+  }
+
+  .m-run-strip {
+    gap: 2px;
+    height: 40px;
+  }
+}
+
+.m-run-seg {
+  white-space: nowrap;
+}
