@@ -19,6 +19,7 @@ const PAGES = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
   { label: "Notes", href: "/notes" },
+  { label: "Now", href: "/now" },
   { label: "Resume", href: "/resume" },
   { label: "Changelog", href: "/changelog" },
 ];

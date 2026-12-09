@@ -2570,3 +2570,63 @@ body {
 .cmd-list {
   max-height: min(24rem, 60vh);
 }
+
+/* Now log */
+
+.m-log {
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 650px;
+}
+
+.m-log li {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid #f0f1f3;
+}
+
+.dark .m-log li {
+  border-color: #222326;
+}
+
+.m-log li:first-child {
+  border-top: 0;
+}
+
+.m-log-date {
+  font-size: 13px;
+  line-height: 28px;
+  opacity: 0.5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.m-log-body ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.m-log-body li {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+
+.m-log-body li + li {
+  margin-top: 8px;
+}
+
+.m-log-body p {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .m-log li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

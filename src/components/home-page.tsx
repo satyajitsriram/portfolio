@@ -150,8 +150,8 @@ export function HomePage() {
           hold an M.S. in Applied Informatics from NYU Tandon.
         </p>
         <p>
-          The full history is on my <Link href="/resume">resume</Link>, and a few things I built
-          are below.
+          The full history is on my <Link href="/resume">resume</Link>, with a dated log on the{" "}
+          <Link href="/now">now</Link> page.
         </p>
         <Suspense fallback={<WorkCard />}>
           <NowCard />
