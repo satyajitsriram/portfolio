@@ -57,6 +57,15 @@ The home page card under "Now" shows the track playing on Spotify, or the last o
    | `SPOTIFY_CLIENT_SECRET` | App client secret |
    | `SPOTIFY_REFRESH_TOKEN` | `refresh_token` from step 3 |
 
+## Resume
+
+`/resume` is the printable resume (one Letter page when printed). `public/resume.pdf` is generated from it and committed, so the download works without a browser at build time. After editing `src/lib/resume.ts`, regenerate it:
+
+```bash
+npm run build && npm start   # in one terminal
+npm run resume:pdf           # in another; fails if the PDF is not exactly one page
+```
+
 ## Design
 
 Layout, spacing and type values are documented in `docs/design-spec.md`.

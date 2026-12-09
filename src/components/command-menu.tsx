@@ -178,6 +178,13 @@ export function CommandMenu({ open, onOpenChange, notes }: CommandMenuProps) {
                     Open resume
                   </Item>
                   <Item
+                    value="download resume pdf"
+                    hint="PDF, 1 page"
+                    onSelect={() => run(() => window.open("/resume.pdf", "_blank", "noopener"))}
+                  >
+                    Download resume
+                  </Item>
+                  <Item
                     value="linkedin"
                     hint="linkedin.com"
                     onSelect={() => run(() => window.open(SITE.linkedIn, "_blank", "noopener"))}

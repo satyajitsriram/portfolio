@@ -2,8 +2,8 @@
 
 export function PrintButton() {
   return (
-    <button type="button" className="btn-primary no-print" onClick={() => window.print()}>
-      Print / Save as PDF
+    <button type="button" className="btn-ghost no-print" onClick={() => window.print()}>
+      Print
     </button>
   );
 }

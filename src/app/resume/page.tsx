@@ -4,6 +4,8 @@ import { RESUME } from "@/lib/resume";
 
 export const metadata = {
   title: "Resume",
+  description: "Resume of Satyajit Sriram, Software Engineer in New York, NY. Printable, with a one-page PDF download.",
+  alternates: { canonical: "/resume" },
 };
 
 const SKILL_ROWS: [string, string][] = [
@@ -26,7 +28,12 @@ export default function ResumePage() {
         <Link href="/" className="link-arrow">
           <span aria-hidden>←</span> Home
         </Link>
-        <PrintButton />
+        <span className="resume-actions">
+          <a href="/resume.pdf" download="Satyajit-Sriram-Resume.pdf" className="btn-primary">
+            Download PDF
+          </a>
+          <PrintButton />
+        </span>
       </div>
 
       <article className="resume-sheet">

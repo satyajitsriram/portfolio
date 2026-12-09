@@ -1403,6 +1403,11 @@ body {
 
   .site-header,
   .footer-shell,
+  .top-nav,
+  .blur-veil,
+  .m-footer,
+  .skip-link,
+  .cmd-toast,
   .no-print {
     display: none !important;
   }
@@ -2671,4 +2676,10 @@ body {
 
 .m-prose .skim-primary:hover {
   opacity: 0.8;
+}
+
+.resume-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
