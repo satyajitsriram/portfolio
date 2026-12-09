@@ -8,18 +8,7 @@ export function SiteFooter() {
   return (
     <footer className="m-footer">
       <p>
-        <a
-          href="https://mayurbhoi.com"
-          className="m-dotted"
-          title="Visual design after mayurbhoi.com by Mayur Bhoi"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Design after Mayur Bhoi
-        </a>
-        <span className="ml-2">
-          <CopyrightYear /> © {SITE.name}
-        </span>
+        <CopyrightYear /> © {SITE.name}
       </p>
       <div className="m-footer-links">
         <ThemeCycle />

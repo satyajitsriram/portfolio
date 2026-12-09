@@ -1,8 +1,8 @@
 import { chromium } from "playwright";
 import { writeFileSync } from "fs";
 
-const url = process.argv[2] ?? "https://mayurbhoi.com";
-const tag = process.argv[3] ?? "mayur";
+const url = process.argv[2] ?? "http://127.0.0.1:3000";
+const tag = process.argv[3] ?? "site";
 const browser = await chromium.launch();
 const out = {};
 for (const [name, vp] of [["desktop", { width: 1440, height: 900 }], ["mobile", { width: 390, height: 844 }]]) {
