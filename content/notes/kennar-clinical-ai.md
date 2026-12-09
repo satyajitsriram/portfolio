@@ -1,6 +1,6 @@
 ---
 title: Clinical AI at Kennar Health
-date: 2025-12-09
+date: 2026-12-09
 summary: What I work on as a Software Development Engineer at Kennar Health, drawn from my public resume.
 ---
 
@@ -10,6 +10,6 @@ The agentic architecture uses an LLM router to pick tasks such as Q&A, summaries
 
 Security work includes HIPAA-sensitive handling, human-in-the-loop approval for external data pulls, name redaction, a fail-closed egress guard, prompt injection screening, and code-validated citations.
 
-On the product side, I have helped ship pre-visit briefings, follow-up action items, and billing suggestions on Azure Container Apps with autoscaling and GitHub Actions CI/CD.
+On the product side, I launched pre-visit briefings, follow-up action items, and billing suggestions on Azure Container Apps with autoscaling and GitHub Actions CI/CD.
 
-Data pipelines ingest dozens of documents per patient from a data exchange and EHR APIs (FHIR), normalized into clean, deduplicated records. Full-stack work spans Next.js, TypeScript, Django, PostgreSQL, and Redis across multiple EHR systems and large patient record volumes.
+Data pipelines ingest 45 to 100 messy documents per patient from a data exchange and EHR APIs (FHIR) and normalize them into clean, deduplicated records. Full-stack work spans Next.js, TypeScript, Django, PostgreSQL, and Redis across 4+ EHR systems and 10K+ patient records.

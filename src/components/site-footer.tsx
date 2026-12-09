@@ -12,7 +12,10 @@ export function SiteFooter() {
           © <CopyrightYear /> {SITE.name}. {SITE.location}.
         </p>
         <p className="footer-links">
-          <CopyEmailButton compact />
+          <CopyEmailButton label="Email" />
+          <Link href="/resume" className="link-quiet">
+            Resume
+          </Link>
           <Link href={SITE.linkedIn} className="link-quiet" target="_blank" rel="noreferrer">
             LinkedIn
           </Link>

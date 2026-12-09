@@ -7,8 +7,6 @@ export const SITE = {
   linkedIn: "https://linkedin.com/in/satyajitsriram",
 } as const;
 
-export const KICKER_LABELS = ["clinical ai", "full-stack", "agentic systems"] as const;
-
 export type CompanyId =
   | "kennar"
   | "marvel"
@@ -19,64 +17,73 @@ export type CompanyId =
 
 export const COMPANIES: Record<
   CompanyId,
-  { name: string; shortName: string; monogram: string; hue: string; domain?: string }
+  { name: string; shortName: string; monogram: string; hue: string; logo?: string }
 > = {
   kennar: {
     name: "Kennar Health",
     shortName: "Kennar Health",
-    monogram: "KH",
-    hue: "#2f4a3e",
-    domain: "kennarhealth.com",
+    monogram: "K",
+    hue: "#e39b3b",
+    logo: "/logos/kennarhealth.com.png",
   },
   marvel: {
     name: "Marvel Technologies Inc",
-    shortName: "Marvel",
-    monogram: "MT",
-    hue: "#3d4f6f",
+    shortName: "Marvel Technologies",
+    monogram: "M",
+    hue: "#3d5a8a",
   },
   carevalidate: {
     name: "CareValidate",
     shortName: "CareValidate",
-    monogram: "CV",
-    hue: "#5a4a6e",
-    domain: "carevalidate.com",
+    monogram: "C",
+    hue: "#3aa99a",
+    logo: "/logos/carevalidate.com.png",
   },
   quantiphi: {
     name: "Quantiphi Analytics",
     shortName: "Quantiphi",
-    monogram: "QA",
-    hue: "#2b5a6b",
-    domain: "quantiphi.com",
+    monogram: "Q",
+    hue: "#d3452f",
   },
   deloitte: {
     name: "Deloitte",
     shortName: "Deloitte",
     monogram: "D",
-    hue: "#0f6a3c",
-    domain: "deloitte.com",
+    hue: "#0f0f0f",
+    logo: "/logos/deloitte.com.png",
   },
   nyu: {
-    name: "NYU Tandon",
+    name: "NYU Tandon School of Engineering",
     shortName: "NYU Tandon",
-    monogram: "NYU",
+    monogram: "N",
     hue: "#57068c",
-    domain: "nyu.edu",
+    logo: "/logos/engineering.nyu.edu.png",
   },
 };
 
+export const EXPERIENCE: { company: CompanyId; role: string; dates: string }[] = [
+  { company: "kennar", role: "Software Development Engineer", dates: "Nov 2025 – Now" },
+  { company: "marvel", role: "Full-Stack Engineer", dates: "Jun – Nov 2025" },
+  { company: "carevalidate", role: "Full-Stack Intern", dates: "Summer 2024" },
+  { company: "quantiphi", role: "Software Development Engineer", dates: "2022 – 2023" },
+  { company: "deloitte", role: "Data Analyst Intern", dates: "Jan – Jun 2022" },
+];
+
 export const PROJECTS = [
-  {
-    id: "jobzy",
-    name: "Jobzy",
-    descriptor: "kanban job tracker",
-    href: "https://jobzyy.vercel.app",
-    blurb: "Drag-and-drop boards, persistent CRUD, CSV export, theming.",
-  },
   {
     id: "subtext",
     name: "Subtext",
-    descriptor: "offline word game",
+    descriptor: "Pass-and-play word game",
     href: "https://subtext-neon.vercel.app",
-    blurb: "Pass-and-play game built with Next.js and TypeScript.",
+    blurb: "Works offline and installs like an app. Next.js, TypeScript, Tailwind.",
+    icon: { glyph: "S", bg: "#e5b61c", fg: "#151515" },
+  },
+  {
+    id: "jobzy",
+    name: "Jobzy",
+    descriptor: "Kanban job application tracker",
+    href: "https://jobzyy.vercel.app",
+    blurb: "Drag-and-drop, persistent CRUD, CSV exports and theming. React, Zustand, dnd-kit.",
+    icon: { glyph: "J", bg: "#2563eb", fg: "#ffffff" },
   },
 ] as const;

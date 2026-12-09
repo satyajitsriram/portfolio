@@ -48,7 +48,7 @@ export async function fetchNextFromJournalSquare(): Promise<PathArrival | null> 
 
   return {
     stationLabel: "Journal Square",
-    minutesLabel: bestLabel,
+    minutesLabel: bestSeconds < 60 ? "arriving now" : bestLabel,
     seconds: bestSeconds,
   };
 }

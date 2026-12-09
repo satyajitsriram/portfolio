@@ -4,36 +4,39 @@ import { useCallback, useState } from "react";
 import { SITE } from "@/lib/site";
 
 type CopyEmailButtonProps = {
-  className?: string;
-  compact?: boolean;
+  variant?: "primary" | "quiet";
+  label?: string;
 };
 
-export function CopyEmailButton({ className = "", compact }: CopyEmailButtonProps) {
-  const [toast, setToast] = useState<string | null>(null);
+export function CopyEmailButton({ variant = "quiet", label }: CopyEmailButtonProps) {
+  const [copied, setCopied] = useState<null | "ok" | "fail">(null);
 
   const copy = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(SITE.email);
-      setToast("Email copied");
+      setCopied("ok");
     } catch {
-      setToast("Could not copy");
+      setCopied("fail");
     }
-    window.setTimeout(() => setToast(null), 2200);
+    window.setTimeout(() => setCopied(null), 2000);
   }, []);
 
   return (
-  <span className={`relative inline-flex ${className}`}>
-      <button type="button" onClick={copy} className="link-quiet text-sm">
-        {compact ? "Copy email" : SITE.email}
+    <span className="relative inline-flex">
+      <button
+        type="button"
+        onClick={copy}
+        className={variant === "primary" ? "btn-primary" : "link-quiet"}
+      >
+        {label ?? (variant === "primary" ? "Copy email" : SITE.email)}
       </button>
-      {toast ? (
-        <span
-          className="toast-pop absolute left-1/2 top-full z-50 mt-2 -translate-x-1/2 whitespace-nowrap"
-          role="status"
-        >
-          {toast}
-        </span>
-      ) : null}
+      <span
+        className={`toast-pop ${copied ? "is-visible" : ""}`}
+        role="status"
+        aria-live="polite"
+      >
+        {copied === "fail" ? "Could not copy" : `Copied ${SITE.email}`}
+      </span>
     </span>
   );
 }

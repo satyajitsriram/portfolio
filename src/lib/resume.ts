@@ -123,16 +123,3 @@ export const TOP_SKILLS = [
   "Azure OpenAI",
   "Django",
 ] as const;
-
-export const SKIM_PROJECTS = [
-  {
-    name: "Jobzy",
-    href: "https://jobzyy.vercel.app",
-    blurb: "Kanban job tracker with drag-and-drop, CRUD, CSV export, and theming.",
-  },
-  {
-    name: "Subtext",
-    href: "https://subtext-neon.vercel.app",
-    blurb: "Pass-and-play offline word game built with Next.js and TypeScript.",
-  },
-] as const;

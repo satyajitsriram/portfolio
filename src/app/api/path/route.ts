@@ -5,10 +5,10 @@ export async function GET() {
   try {
     const arrival = await fetchNextFromJournalSquare();
     if (!arrival) {
-      return NextResponse.json({ ok: false }, { status: 404 });
+      return NextResponse.json({ ok: false });
     }
     return NextResponse.json({ ok: true, arrival });
   } catch {
-    return NextResponse.json({ ok: false }, { status: 502 });
+    return NextResponse.json({ ok: false });
   }
 }

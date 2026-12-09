@@ -26,6 +26,11 @@ export function getNoteSlugs(): string[] {
     .map((file) => file.replace(/\.md$/, ""));
 }
 
+function toIsoDate(value: unknown): string {
+  if (value instanceof Date) return value.toISOString().slice(0, 10);
+  return value ? String(value) : "";
+}
+
 export function getAllNotes(): NoteMeta[] {
   return getNoteSlugs()
     .map((slug) => {
@@ -34,7 +39,7 @@ export function getAllNotes(): NoteMeta[] {
       return {
         slug,
         title: String(data.title ?? slug),
-        date: String(data.date ?? ""),
+        date: toIsoDate(data.date),
         summary: data.summary ? String(data.summary) : undefined,
       };
     })
@@ -48,7 +53,7 @@ export async function getNoteBySlug(slug: string) {
   const processed = await remark().use(html).process(content);
   return {
     title: String(data.title ?? slug),
-    date: String(data.date ?? ""),
+    date: toIsoDate(data.date),
     summary: data.summary ? String(data.summary) : undefined,
     html: processed.toString(),
   };

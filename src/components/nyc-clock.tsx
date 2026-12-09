@@ -1,30 +1,35 @@
 "use client";
 
-import { useLayoutEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
-function formatNyc(now: Date) {
-  return new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/New_York",
-    hour: "numeric",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: true,
-  }).format(now);
+const formatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  hour: "numeric",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: true,
+});
+
+function subscribe(onChange: () => void) {
+  const id = window.setInterval(onChange, 1000);
+  return () => window.clearInterval(id);
+}
+
+function getSnapshot() {
+  return formatter.format(Date.now());
+}
+
+function getServerSnapshot() {
+  return "";
 }
 
 export function NycClock() {
-  const [time, setTime] = useState<string | null>(null);
-
-  useLayoutEffect(() => {
-    const tick = () => setTime(formatNyc(new Date()));
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  }, []);
+  const time = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   return (
-    <span className="meta-pill font-mono tabular-nums" aria-live="polite">
-      NYC {time ? <time>{time}</time> : <span className="inline-block min-w-[4.5rem]" />}
+    <span className="clock" title="Local time in New York">
+      <span className="clock__dot" aria-hidden />
+      NYC <time className="inline-block min-w-[5.6em]">{time}</time>
     </span>
   );
 }

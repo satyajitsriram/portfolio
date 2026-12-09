@@ -96,6 +96,12 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
               </Command.Item>
               <Command.Item
                 className="cmd-item"
+                onSelect={() => run(() => router.push("/resume"))}
+              >
+                Resume
+              </Command.Item>
+              <Command.Item
+                className="cmd-item"
                 onSelect={() => run(() => router.push("/changelog"))}
               >
                 Changelog

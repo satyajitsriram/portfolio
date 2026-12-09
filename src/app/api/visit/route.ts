@@ -4,14 +4,12 @@ import { recordVisit } from "@/lib/visit-store";
 
 export async function GET() {
   const headerList = await headers();
-  const city =
-    headerList.get("x-vercel-ip-city") ??
-    headerList.get("X-Vercel-IP-City") ??
-    headerList.get("x-nf-geo-city");
+  const city = headerList.get("x-vercel-ip-city");
+  const decoded = city ? decodeURIComponent(city) : null;
 
-  const result = await recordVisit(city);
+  const result = await recordVisit(decoded);
   if (!result.previousCity) {
-    return NextResponse.json({ ok: false }, { status: 204 });
+    return new Response(null, { status: 204 });
   }
 
   return NextResponse.json({ ok: true, city: result.previousCity });

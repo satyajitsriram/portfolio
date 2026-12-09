@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SkimProvider } from "@/components/skim-mode";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -7,6 +7,13 @@ import "./globals.css";
 
 const fraunces = Fraunces({
   variable: "--font-serif",
+  subsets: ["latin"],
+  display: "swap",
+  axes: ["opsz"],
+});
+
+const mono = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -31,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${inter.variable} h-full`}
+      className={`${fraunces.variable} ${inter.variable} ${mono.variable} h-full`}
       suppressHydrationWarning
     >
       <body className="min-h-full font-sans antialiased">

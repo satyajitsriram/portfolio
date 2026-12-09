@@ -8,7 +8,7 @@ export function CurrentlyBuildingCard() {
 
   return (
     <section aria-label="Currently building" className="currently-building">
-      <h2 className="section-kicker">Currently building</h2>
+      <h2 className="eyebrow">Currently building</h2>
       <article className="mt-2">
         <p className="meta-line">{latest.date}</p>
         <h3 className="mt-1 text-base font-semibold">{latest.title}</h3>
