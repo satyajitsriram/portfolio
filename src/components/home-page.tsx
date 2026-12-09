@@ -12,12 +12,12 @@ type ColumnItem = { title: string; href: string; desc: string; external?: boolea
 const BUILDING: ColumnItem[] = [
   {
     title: "Clinical AI agent",
-    href: "/notes/kennar-clinical-ai",
+    href: "/projects/clinical-ai-agent",
     desc: "Chat over a patient's full record, live at medical practices",
   },
   {
     title: "Pre-visit briefings",
-    href: "/notes/kennar-clinical-ai",
+    href: "/projects/clinical-ai-agent",
     desc: "Briefings and follow-up action items for doctors",
   },
 ];
@@ -25,15 +25,13 @@ const BUILDING: ColumnItem[] = [
 const PROJECTS: ColumnItem[] = [
   {
     title: "Jobzy",
-    href: "https://jobzyy.vercel.app",
+    href: "/projects/jobzy",
     desc: "Kanban tracker for job applications",
-    external: true,
   },
   {
     title: "Subtext",
-    href: "https://subtext-neon.vercel.app",
+    href: "/projects/subtext",
     desc: "Pass-and-play word game that works offline",
-    external: true,
   },
 ];
 
@@ -126,7 +124,7 @@ export function HomePage() {
 
       <div className="appear m-columns" style={stagger(5)}>
         <Column title="Building" items={BUILDING} />
-        <Column title="Projects" items={PROJECTS} more={{ label: "Resume", href: "/resume" }} />
+        <Column title="Projects" items={PROJECTS} more={{ label: "All projects", href: "/projects" }} />
         <Column title="Writing" items={writing} more={{ label: "All notes", href: "/notes" }} last />
       </div>
 

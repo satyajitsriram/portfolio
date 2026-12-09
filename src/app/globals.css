@@ -2116,3 +2116,211 @@ body {
     opacity: 1;
   }
 }
+
+/* Inner pages */
+
+.m-prose > section > p,
+.m-prose > header > p,
+.m-prose > section > .m-list {
+  max-width: 650px;
+}
+
+.m-prose .m-back {
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0.6;
+}
+
+.m-prose .m-back:hover {
+  opacity: 1;
+}
+
+.m-page-title {
+  margin: 24px 0 0;
+  font-size: 16px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--m-link);
+}
+
+.m-prose .m-meta {
+  margin: 4px 0 0;
+  font-size: 14px;
+  opacity: 0.5;
+}
+
+.m-h2 {
+  margin: 40px 0 0;
+  font-size: 16px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--m-link);
+}
+
+.m-h2 + p {
+  margin-top: 8px;
+}
+
+.m-list {
+  margin: 12px 0 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.m-list li {
+  margin: 8px 0;
+  padding-left: 4px;
+}
+
+.m-list li::marker {
+  color: #9ca3af;
+}
+
+.cs-figure {
+  margin: 32px 0 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.dark .cs-figure {
+  border-color: #2a2b2f;
+  background: #111113;
+}
+
+.cs-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cs-diagram {
+  padding: 20px;
+}
+
+.cs-diagram-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cs-diagram-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.cs-diagram-label {
+  width: 60px;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.5;
+}
+
+.cs-diagram-step-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cs-diagram-step {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  color: var(--m-link);
+}
+
+.dark .cs-diagram-step {
+  background: #18181a;
+  border-color: #2a2b2f;
+}
+
+.cs-diagram-arrow {
+  opacity: 0.4;
+}
+
+.cs-figure figcaption {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 18px;
+  opacity: 0.6;
+}
+
+.cs-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-stack li {
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 13px;
+  line-height: 22px;
+  background: #f3f4f6;
+  color: var(--m-link);
+}
+
+.dark .cs-stack li {
+  background: #26262a;
+}
+
+.m-prose .m-next {
+  margin-top: 40px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.m-index {
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.m-prose .m-index-link {
+  letter-spacing: -0.025em;
+}
+
+.m-prose .m-index-desc {
+  margin: 4px 0 0;
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+.m-index-date {
+  float: right;
+  font-size: 12px;
+  line-height: 28px;
+  opacity: 0.5;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .cs-diagram-label {
+    width: 100%;
+  }
+
+  .m-h2 {
+    font-size: 14px;
+    margin-top: 32px;
+  }
+
+  .m-page-title {
+    font-size: 14px;
+    line-height: 24px;
+  }
+}
