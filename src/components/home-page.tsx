@@ -17,10 +17,18 @@ export function HomePage() {
     <div className="page-shell">
       <FadeIn className="hero">
         <p className="eyebrow">Software engineer · New York</p>
-        <h1 className="hero-name">{SITE.name}</h1>
+        <h1 className="hero-name">
+          <span className="chroma">
+            {SITE.name}
+            <span className="chroma-glow" aria-hidden>
+              {SITE.name}
+            </span>
+          </span>
+        </h1>
         <p className="hero-lead">
-          I build clinical AI at <CompanyChip id="kennar" trail="," /> an agent that lets doctors chat with a
-          patient&apos;s full record, live across multiple medical practices.
+          I build clinical AI at <CompanyChip id="kennar" trail="," /> an agent that lets doctors
+          chat with a patient&apos;s <span className="serif-accent">full record</span>, live across
+          multiple medical practices.
         </p>
         <p className="hero-sub">
           Three-plus years of production full-stack and agentic AI work in Python, TypeScript,
