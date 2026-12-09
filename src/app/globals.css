@@ -2441,3 +2441,8 @@ body {
 .dark .m-prose .m-widget-foot-link {
   text-decoration-color: #3f3f46;
 }
+
+.m-widget-dot--idle,
+.dark .m-widget-dot--idle {
+  background: #9ca3af;
+}

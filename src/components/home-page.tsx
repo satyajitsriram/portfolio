@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { LastVisitLine } from "@/components/last-visit-line";
 import { LocalTime } from "@/components/nyc-clock";
 import { PathTrainLine } from "@/components/path-train-line";
+import { NowCard } from "@/components/now-card";
 import { WorkCard } from "@/components/work-card";
 import { getAllNotes } from "@/lib/markdown";
 import { SITE } from "@/lib/site";
@@ -151,7 +153,9 @@ export function HomePage() {
           The full history is on my <Link href="/resume">resume</Link>, and a few things I built
           are below.
         </p>
-        <WorkCard />
+        <Suspense fallback={<WorkCard />}>
+          <NowCard />
+        </Suspense>
       </div>
 
       <div className="appear" style={stagger(7)}>
