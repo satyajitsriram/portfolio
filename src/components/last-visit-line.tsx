@@ -2,21 +2,30 @@
 
 import { useEffect, useState } from "react";
 
+const SESSION_KEY = "portfolio-last-visit";
+
 export function LastVisitLine() {
   const [city, setCity] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
+    const cached = sessionStorage.getItem(SESSION_KEY);
+    if (cached !== null) {
+      queueMicrotask(() => {
+        if (!cancelled && cached) setCity(cached);
+      });
+      return () => {
+        cancelled = true;
+      };
+    }
     (async () => {
       try {
-        const res = await fetch("/api/visit");
-        if (res.status === 204 || !res.ok) return;
-        const data = (await res.json()) as { ok?: boolean; city?: string };
-        if (!cancelled && data.ok && data.city) {
-          setCity(data.city);
-        }
+        const res = await fetch("/api/visit", { method: "POST" });
+        const data = res.status === 200 ? ((await res.json()) as { city?: string }) : null;
+        sessionStorage.setItem(SESSION_KEY, data?.city ?? "");
+        if (!cancelled && data?.city) setCity(data.city);
       } catch {
-        // hide on failure
+        // stays hidden
       }
     })();
     return () => {

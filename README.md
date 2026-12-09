@@ -11,10 +11,22 @@ npm run lint
 npm run build
 ```
 
-Optional environment variables:
+Every environment variable is optional. Features that need one stay hidden until it is set.
 
-- `KV_REST_API_URL` and `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`) enable the "Last visit from" line.
-- `BUILD_TIMESTAMP` overrides the "Last deployed" time when `VERCEL_GIT_COMMIT_DATE` is not set.
+| Variable | Feature |
+| --- | --- |
+| `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN` | Spotify last-played card |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | "Last visit from" line |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL for metadata, sitemap and OG images |
+| `BUILD_TIMESTAMP` | "Last deployed" time when `VERCEL_GIT_COMMIT_DATE` is not set |
+
+## Last visit from
+
+The Connect section shows the city of the previous visitor, for example "Last visit from Toronto, Canada". Each page load sends `POST /api/visit`, which reads Vercel's `x-vercel-ip-city` and `x-vercel-ip-country` headers, stores this visit in Upstash Redis and returns the one before it in a single atomic `SET ... GET`. Bots and headless browsers are skipped, and a visitor is counted once per browser session. Only the city and country code are stored, under one key.
+
+1. In Vercel, open Storage (or the Marketplace), add Upstash for Redis and connect it to this project. A free database is enough.
+2. Make sure the project has `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. The `KV_REST_API_URL` and `KV_REST_API_TOKEN` names that some integrations create also work.
+3. Redeploy. The line stays hidden until there is a previous visit, and it never shows locally because the geo headers only exist on Vercel.
 
 ## Spotify last-played card
 

@@ -1,58 +1,37 @@
-export type LastVisitResult = {
-  previousCity: string | null;
-};
+import { Redis } from "@upstash/redis";
 
-export interface VisitStore {
-  getLastCity(): Promise<string | null>;
-  setLastCity(city: string): Promise<void>;
+const KEY = "portfolio:last_visit";
+
+export type Visit = { city: string; country: string | null };
+
+let client: Redis | null | undefined;
+
+function getRedis(): Redis | null {
+  if (client !== undefined) return client;
+  const url = process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN;
+  client = url && token ? new Redis({ url, token }) : null;
+  return client;
 }
 
-const KV_KEY = "portfolio:last_visitor_city";
+export function isVisitStoreConfigured() {
+  return getRedis() !== null;
+}
 
-class RestVisitStore implements VisitStore {
-  constructor(
-    private baseUrl: string,
-    private token: string,
-  ) {}
-
-  private async command(cmd: (string | number)[]) {
-    const res = await fetch(`${this.baseUrl}`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${this.token}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(cmd),
-      cache: "no-store",
-    });
-    if (!res.ok) throw new Error("KV request failed");
-    const data = (await res.json()) as { result?: string | null };
-    return data.result ?? null;
-  }
-
-  async getLastCity() {
-    return this.command(["GET", KV_KEY]);
-  }
-
-  async setLastCity(city: string) {
-    await this.command(["SET", KV_KEY, city]);
+export function formatVisit(visit: Visit) {
+  if (!visit.country) return visit.city;
+  try {
+    const name = new Intl.DisplayNames(["en"], { type: "region" }).of(visit.country);
+    return `${visit.city}, ${name ?? visit.country}`;
+  } catch {
+    return `${visit.city}, ${visit.country}`;
   }
 }
 
-export function getVisitStore(): VisitStore | null {
-  const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (url && token) return new RestVisitStore(url, token);
-  return null;
-}
-
-export async function recordVisit(city: string | null): Promise<LastVisitResult> {
-  const store = getVisitStore();
-  if (!store || !city?.trim()) return { previousCity: null };
-
-  const normalized = city.trim();
-  const previousCity = await store.getLastCity();
-  await store.setLastCity(normalized);
-
-  return { previousCity };
+/** Stores this visit and returns the one before it, atomically. */
+export async function swapLastVisit(visit: Visit): Promise<Visit | null> {
+  const redis = getRedis();
+  if (!redis) return null;
+  const previous = await redis.set<Visit>(KEY, visit, { get: true });
+  return previous && typeof previous === "object" && previous.city ? previous : null;
 }
