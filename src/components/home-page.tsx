@@ -9,6 +9,7 @@ import { LastVisitLine } from "@/components/last-visit-line";
 import { LocalTime } from "@/components/nyc-clock";
 import { NowCard } from "@/components/now-card";
 import { PathTrainLine } from "@/components/path-train-line";
+import { RunningSection } from "@/components/running-section";
 import { WeatherLine } from "@/components/weather-line";
 import { WorkCard } from "@/components/work-card";
 import { FEATURES } from "@/content/features";
@@ -100,6 +101,12 @@ export function HomePage() {
           <InlineMd text={HOME.locationLine} />
         </p>
       </div>
+
+      {FEATURES.running ? (
+        <Suspense fallback={null}>
+          <RunningSection style={stagger(5)} />
+        </Suspense>
+      ) : null}
 
       <div className="appear m-columns" style={stagger(5)}>
         <Column title={columns.building.title} items={columns.building.items} />
