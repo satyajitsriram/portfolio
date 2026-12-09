@@ -2431,3 +2431,13 @@ body {
     line-height: 18px;
   }
 }
+
+.m-prose .m-widget-foot-link {
+  color: inherit;
+  font-weight: 400;
+  text-decoration-color: #d1d5db;
+}
+
+.dark .m-prose .m-widget-foot-link {
+  text-decoration-color: #3f3f46;
+}

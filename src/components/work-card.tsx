@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 const items = [
@@ -10,6 +11,7 @@ const items = [
     detail: "Works offline, installs like an app",
     href: "https://subtext-neon.vercel.app",
     url: "subtext-neon.vercel.app",
+    caseStudy: "/projects/subtext",
     image: "/screenshots/subtext-desktop-home.png",
   },
   {
@@ -18,6 +20,7 @@ const items = [
     detail: "React, Zustand, dnd-kit",
     href: "https://jobzyy.vercel.app",
     url: "jobzyy.vercel.app",
+    caseStudy: "/projects/jobzy",
     image: "/screenshots/jobzy-desktop-board.png",
   },
 ];
@@ -28,7 +31,14 @@ export function WorkCard() {
 
   return (
     <div className="m-widget not-prose">
-      <a href={item.href} target="_blank" rel="noreferrer" className="m-widget-card" key={item.title}>
+      <a
+        href={item.href}
+        target="_blank"
+        rel="noreferrer"
+        className="m-widget-card"
+        key={item.title}
+        aria-label={`${item.title}, live demo at ${item.url}`}
+      >
         <span className="m-widget-art">
           <Image src={item.image} alt="" fill sizes="64px" className="object-cover object-top" />
         </span>
@@ -40,7 +50,16 @@ export function WorkCard() {
       </a>
       <div className="m-widget-foot">
         <span className="m-widget-dot" aria-hidden />
-        <span>Live at {item.url}</span>
+        <span>
+          Live at{" "}
+          <a href={item.href} target="_blank" rel="noreferrer" className="m-widget-foot-link">
+            {item.url}
+          </a>
+          <span aria-hidden> · </span>
+          <Link href={item.caseStudy} className="m-widget-foot-link">
+            Case study
+          </Link>
+        </span>
         <span className="m-widget-nav">
           {items.map((it, i) => (
             <button
