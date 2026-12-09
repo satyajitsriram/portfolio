@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 import { SITE } from "@/lib/site";
 
 type CopyEmailButtonProps = {
-  variant?: "primary" | "quiet";
+  variant?: "primary" | "quiet" | "inline";
   label?: string;
 };
 
@@ -26,7 +26,10 @@ export function CopyEmailButton({ variant = "quiet", label }: CopyEmailButtonPro
       <button
         type="button"
         onClick={copy}
-        className={variant === "primary" ? "btn-primary" : "link-quiet"}
+        className={
+          variant === "primary" ? "btn-primary" : variant === "inline" ? "m-link-btn" : "link-quiet"
+        }
+        title={variant === "inline" ? "Click to copy" : undefined}
       >
         {label ?? (variant === "primary" ? "Copy email" : SITE.email)}
       </button>

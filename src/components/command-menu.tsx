@@ -29,6 +29,11 @@ export function CommandMenuTrigger() {
   );
 }
 
+export function CommandMenuHotkey() {
+  const [open, setOpen] = useState(false);
+  return <CommandMenu open={open} onOpenChange={setOpen} />;
+}
+
 type CommandMenuProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;

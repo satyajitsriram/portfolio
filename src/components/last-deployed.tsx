@@ -19,8 +19,8 @@ export function LastDeployed() {
   if (!info || !relative) return null;
 
   return (
-    <p className="meta-line">
-      Last deployed <time dateTime={info.deployedAt}>{relative}</time>
-    </p>
+    <span>
+      Deployed <time dateTime={info.deployedAt}>{relative}</time>
+    </span>
   );
 }

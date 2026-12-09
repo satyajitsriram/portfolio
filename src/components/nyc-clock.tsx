@@ -23,6 +23,15 @@ function getServerSnapshot() {
   return "";
 }
 
+export function LocalTime() {
+  const time = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  return (
+    <p className="m-time" title="America/New_York">
+      <time className="inline-block min-w-[5.6em]">{time}</time> local time in NYC
+    </p>
+  );
+}
+
 export function NycClock() {
   const time = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 

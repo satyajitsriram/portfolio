@@ -1,159 +1,159 @@
 import Link from "next/link";
-import { CompanyChip, CompanyLogo } from "@/components/company-chip";
 import { CopyEmailButton } from "@/components/copy-email-button";
-import { CurrentlyBuildingCard } from "@/components/currently-building-card";
-import { FadeIn } from "@/components/fade-in";
 import { LastVisitLine } from "@/components/last-visit-line";
+import { LocalTime } from "@/components/nyc-clock";
 import { PathTrainLine } from "@/components/path-train-line";
-import { SkimToggle } from "@/components/skim-mode";
-import { WorkCarousel } from "@/components/work-carousel";
+import { WorkCard } from "@/components/work-card";
 import { getAllNotes } from "@/lib/markdown";
 import { COMPANIES, EXPERIENCE, PROJECTS, SITE } from "@/lib/site";
 
+const BUILDING = [
+  {
+    title: "Clinical AI agent",
+    href: "/notes/kennar-clinical-ai",
+    desc: "Doctors chat with a patient's full record, live across multiple practices",
+  },
+  {
+    title: "Pre-visit briefings",
+    href: "/notes/kennar-clinical-ai",
+    desc: "Briefings, follow-up action items and billing suggestions on Azure",
+  },
+];
+
+function stagger(n: number) {
+  return { animationDelay: `${n * 0.12}s` } as const;
+}
+
 export function HomePage() {
-  const notes = getAllNotes();
+  const notes = getAllNotes().slice(0, 2);
 
   return (
-    <div className="page-shell">
-      <FadeIn className="hero">
-        <p className="eyebrow">Software engineer · New York</p>
-        <h1 className="hero-name">
+    <div className="m-prose">
+      <div className="appear" style={stagger(1)}>
+        <span className="m-photo" aria-hidden>
+          <span>SS</span>
+        </span>
+      </div>
+
+      <div className="appear" style={stagger(2)}>
+        <strong className="m-name">
           <span className="chroma">
             {SITE.name}
             <span className="chroma-glow" aria-hidden>
               {SITE.name}
             </span>
           </span>
-        </h1>
-        <p className="hero-lead">
-          I build clinical AI at <CompanyChip id="kennar" trail="," /> an agent that lets doctors
-          chat with a patient&apos;s <span className="serif-accent">full record</span>, live across
-          multiple medical practices.
+        </strong>
+        <p className="m-role">Software Engineer</p>
+      </div>
+
+      <div className="appear pt-2" style={stagger(3)}>
+        <p>
+          Building production full-stack apps and agentic AI systems in Python, TypeScript, React,
+          Node.js and PostgreSQL. Currently building an AI agent that reasons over large, messy
+          patient records.
         </p>
-        <p className="hero-sub">
-          Three-plus years of production full-stack and agentic AI work in Python, TypeScript,
-          React, Node.js and PostgreSQL.
+      </div>
+
+      <div className="appear pt-4" style={stagger(4)}>
+        <p>
+          Based in <a href="https://maps.google.com/?q=New+York,+NY">New York, NY</a>, I work as a
+          Software Development Engineer at{" "}
+          <Link href="/notes/kennar-clinical-ai">Kennar Health</Link>.
         </p>
-        <div className="hero-actions">
-          <CopyEmailButton variant="primary" />
-          <SkimToggle />
-          <Link href="/resume" className="link-arrow">
-            Resume <span aria-hidden>→</span>
-          </Link>
-          <Link href={SITE.linkedIn} className="link-arrow" target="_blank" rel="noreferrer">
-            LinkedIn <span aria-hidden>↗</span>
-          </Link>
-        </div>
-        <div className="hero-meta">
-          <LastVisitLine />
-          <PathTrainLine />
-        </div>
-      </FadeIn>
+      </div>
 
-      <CurrentlyBuildingCard />
-
-      <FadeIn delayMs={90} className="section" id="story">
-        <h2 className="section-label">Story</h2>
-        <div className="section-body story">
-          <p>
-            Since November 2025 I have been a Software Development Engineer at{" "}
-            <CompanyChip id="kennar" trail="," /> working on a clinical AI agent in Python, Django and Azure
-            OpenAI. Chat-first UX and per-claim source citations came directly from doctor feedback.
-          </p>
-          <p>
-            Before that I was a Full-Stack Engineer at <CompanyChip id="marvel" trail="," /> delivering
-            a B2B inventory platform with React, FastAPI and PostgreSQL, and a Full-Stack Intern at{" "}
-            <CompanyChip id="carevalidate" trail="," /> integrating Stripe payments.
-          </p>
-          <p>
-            Earlier I built Node.js and AWS data pipelines at <CompanyChip id="quantiphi" /> after a
-            data analyst internship at <CompanyChip id="deloitte" trail="." /> I hold an M.S. in
-            Applied Informatics from <CompanyChip id="nyu" trail="." />
-          </p>
+      <div className="appear m-columns" style={stagger(5)}>
+        <div className="m-col">
+          <p className="m-col-title">Building</p>
+          <div className="m-col-list">
+            {BUILDING.map((item) => (
+              <div key={item.title}>
+                <Link href={item.href} className="m-col-link">
+                  {item.title}
+                </Link>
+                <p className="m-col-desc">{item.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </FadeIn>
-
-      <FadeIn delayMs={150} className="section" id="highlights">
-        <h2 className="section-label">Selected work</h2>
-        <div className="section-body">
-          <WorkCarousel />
+        <div className="m-col">
+          <p className="m-col-title">Projects</p>
+          <div className="m-col-list">
+            {PROJECTS.map((project) => (
+              <div key={project.id}>
+                <a href={project.href} target="_blank" rel="noreferrer" className="m-col-link">
+                  {project.name}
+                </a>
+                <p className="m-col-desc">{project.descriptor}</p>
+              </div>
+            ))}
+            <Link href="/resume" className="m-col-more">
+              Resume &#8594;
+            </Link>
+          </div>
         </div>
-      </FadeIn>
+        <div className="m-col m-col--last">
+          <p className="m-col-title">Writing</p>
+          <div className="m-col-list">
+            {notes.map((note) => (
+              <div key={note.slug}>
+                <Link href={`/notes/${note.slug}`} className="m-col-link">
+                  {note.title}
+                </Link>
+                <p className="m-col-desc">{note.summary ?? note.date}</p>
+              </div>
+            ))}
+            <Link href="/notes" className="m-col-more">
+              All notes &#8594;
+            </Link>
+          </div>
+        </div>
+      </div>
 
-      <FadeIn delayMs={200} className="section" id="experience">
-        <h2 className="section-label">Experience</h2>
-        <ol className="section-body xp-list">
+      <div className="appear" style={stagger(6)}>
+        <strong>Now</strong>
+        <p>
+          At Kennar Health I work on a clinical AI agent in Python, Django and Azure OpenAI. An LLM
+          router picks the task and tool plan, then tool-calling loops run read-only, scoped tools
+          over FHIR and EHR data. Chat-first UX and per-claim source citations came directly from
+          doctor feedback.
+        </p>
+        <ul className="m-xp" aria-label="Experience">
           {EXPERIENCE.map((item) => (
-            <li key={item.company} className="xp-row">
-              <CompanyLogo id={item.company} size={20} />
-              <span className="xp-company">{COMPANIES[item.company].shortName}</span>
-              <span className="xp-role">{item.role}</span>
-              <span className="xp-dates">{item.dates}</span>
+            <li key={item.company}>
+              <span className="m-xp-company">{COMPANIES[item.company].shortName}</span>
+              <span className="m-xp-role">{item.role}</span>
+              <span className="m-xp-dates">{item.dates}</span>
             </li>
           ))}
-        </ol>
-      </FadeIn>
+        </ul>
+        <p>
+          Before Kennar I delivered a B2B inventory platform at Marvel Technologies, integrated
+          Stripe payments at CareValidate, and built Node.js and AWS data pipelines at Quantiphi. I
+          hold an M.S. in Applied Informatics from NYU Tandon.
+        </p>
+        <WorkCard />
+      </div>
 
-      <FadeIn delayMs={250} className="columns" id="columns">
-        <section className="col">
-          <h2 className="col-title">
-            Building <span className="col-count">01</span>
-          </h2>
-          <p className="col-item-title">Clinical AI agent</p>
-          <p className="col-item-desc">
-            An LLM router picks the task and tool plan, then tool-calling loops run read-only,
-            scoped tools over FHIR and EHR data.
-          </p>
-        </section>
-
-        <section className="col">
-          <h2 className="col-title">
-            Projects <span className="col-count">0{PROJECTS.length}</span>
-          </h2>
-          <ul className="col-list">
-            {PROJECTS.map((project) => (
-              <li key={project.id}>
-                <a href={project.href} target="_blank" rel="noreferrer" className="project-row">
-                  <span
-                    className="project-icon"
-                    style={{ background: project.icon.bg, color: project.icon.fg }}
-                    aria-hidden
-                  >
-                    {project.icon.glyph}
-                  </span>
-                  <span className="project-text">
-                    <span className="project-name">
-                      {project.name}
-                      <span className="project-arrow" aria-hidden>
-                        ↗
-                      </span>
-                    </span>
-                    <span className="project-desc">{project.descriptor}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="col">
-          <h2 className="col-title">
-            Writing <span className="col-count">0{notes.length}</span>
-          </h2>
-          {notes.length === 0 ? null : (
-            <ul className="col-list">
-              {notes.map((note) => (
-                <li key={note.slug}>
-                  <Link href={`/notes/${note.slug}`} className="writing-row">
-                    <span className="col-item-title">{note.title}</span>
-                    <span className="col-item-desc">{note.date}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      </FadeIn>
+      <div className="appear" style={stagger(7)}>
+        <strong>Connect</strong>
+        <p>
+          Find me on{" "}
+          <a href={SITE.linkedIn} target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+          , or read my <Link href="/resume">resume</Link>.
+        </p>
+        <div className="m-reach">
+          Reach out at <CopyEmailButton variant="inline" />
+          <LocalTime />
+          <PathTrainLine />
+        </div>
+        <div className="m-thin">
+          <LastVisitLine />
+        </div>
+      </div>
     </div>
   );
 }
