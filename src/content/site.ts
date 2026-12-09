@@ -12,6 +12,8 @@ export const PROFILE = {
   location: "New York, NY",
   timeZone: "America/New_York",
   timeZoneLabel: "NYC",
+  /** Used for the weather next to the local time. */
+  coordinates: { latitude: 40.7128, longitude: -74.006 },
   email: "ss17492@nyu.edu",
   linkedIn: "https://linkedin.com/in/satyajitsriram",
   /** Fallback canonical URL. NEXT_PUBLIC_SITE_URL or the Vercel production URL wins when set. */
@@ -109,8 +111,32 @@ export const HOME = {
     links: "Find me on [LinkedIn](https://linkedin.com/in/satyajitsriram).",
     reach: "Reach out at",
     localTime: "local time in NYC",
+    weather: {
+      kinds: {
+        clear: "clear",
+        partly: "partly cloudy",
+        cloudy: "cloudy",
+        fog: "foggy",
+        drizzle: "drizzle",
+        rain: "rain",
+        snow: "snow",
+        storm: "thunderstorms",
+      },
+      running: "good running weather",
+    },
     lastVisit: "Last visit from",
-    pathTrain: "Next PATH from Journal Square:",
+    path: {
+      label: "Next PATH from Journal Square",
+      destinations: {
+        "33rd Street": "33rd St",
+        "World Trade Center": "WTC",
+        Newark: "Newark",
+      },
+      loading: "Loading…",
+      empty: "No trains scheduled",
+      now: "now",
+      minutes: "min",
+    },
   },
 };
 

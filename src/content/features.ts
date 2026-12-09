@@ -13,4 +13,8 @@ export const FEATURES = {
   pathTrain: true,
   /** Live local time under the email in the Connect section. */
   localTime: true,
+  /** Current weather after the local time, from Open-Meteo (no key needed). Hidden if the request fails. */
+  weather: true,
+  /** Running section on the home page. Needs STRAVA_* env vars; hidden when they are missing. */
+  running: true,
 } as const;

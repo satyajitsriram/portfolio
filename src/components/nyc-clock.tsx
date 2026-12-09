@@ -1,7 +1,7 @@
 "use client";
 
 import { PROFILE } from "@/content/site";
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 
 const formatter = new Intl.DateTimeFormat("en-US", {
   timeZone: PROFILE.timeZone,
@@ -24,11 +24,12 @@ function getServerSnapshot() {
   return "";
 }
 
-export function LocalTime({ label }: { label: string }) {
+export function LocalTime({ label, children }: { label: string; children?: ReactNode }) {
   const time = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   return (
     <p className="m-time" title={PROFILE.timeZone}>
       <time className="inline-block min-w-[5.6em]">{time}</time> {label}
+      {children}
     </p>
   );
 }
