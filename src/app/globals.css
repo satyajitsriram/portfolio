@@ -2630,3 +2630,45 @@ body {
     gap: 2px;
   }
 }
+
+/* Skim */
+
+.skim .m-name {
+  margin-top: 4px;
+}
+
+.skim-wins {
+  list-style: decimal;
+}
+
+.skim-wins li::marker {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.m-prose .skim-edu {
+  margin-top: 8px;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.skim-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 40px;
+}
+
+.m-prose .skim-primary {
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--m-link);
+  color: var(--background);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.m-prose .skim-primary:hover {
+  opacity: 0.8;
+}

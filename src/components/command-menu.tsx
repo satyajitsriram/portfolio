@@ -1,9 +1,10 @@
 "use client";
 
 import { Command } from "cmdk";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useSkim } from "@/components/skim-mode";
 import { CASE_STUDIES } from "@/lib/projects";
 import { SITE } from "@/lib/site";
 
@@ -45,7 +46,9 @@ function Item({
 
 export function CommandMenu({ open, onOpenChange, notes }: CommandMenuProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const { setTheme, resolvedTheme } = useTheme();
+  const { skimActive, setSkim } = useSkim();
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<number | undefined>(undefined);
   const returnFocus = useRef<HTMLElement | null>(null);
@@ -157,6 +160,19 @@ export function CommandMenu({ open, onOpenChange, notes }: CommandMenuProps) {
                     onSelect={() => run(() => setTheme(resolvedTheme === "dark" ? "light" : "dark"))}
                   >
                     Toggle theme
+                  </Item>
+                  <Item
+                    value="skim mode recruiter 10 second view"
+                    hint={skimActive && pathname === "/" ? "On" : "10 second view"}
+                    onSelect={() =>
+                      run(() => {
+                        const on = pathname === "/" ? !skimActive : true;
+                        setSkim(on);
+                        if (pathname !== "/") router.push("/");
+                      })
+                    }
+                  >
+                    Skim mode
                   </Item>
                   <Item value="open resume" onSelect={() => go("/resume")}>
                     Open resume
